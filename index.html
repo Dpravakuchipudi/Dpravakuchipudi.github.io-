@@ -1,0 +1,1549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DURGA QUEST, the playable portfolio of Durga Pravallika Kuchipudi</title>
+<meta name="description" content="A playable portfolio. Durga Pravallika Kuchipudi: AI engineer, data scientist, agent builder, triathlete in training. Press start.">
+<meta property="og:title" content="DURGA QUEST: a playable portfolio">
+<meta property="og:description" content="AI agents, data pipelines, boss battles, and side quests. Press start.">
+<meta name="theme-color" content="#F7F7F2">
+<link rel="preconnect" href="https://api.fontshare.com">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://api.fontshare.com/v2/css?f[]=satoshi@500,700,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F7F7F2;      /* warm console-shell cream */
+  --panel:#FFFFFF;      /* card white */
+  --panel-2:#ECECE3;    /* raised cream */
+  --ink:#191B22;        /* deep navy */
+  --ink-soft:#6B7080;
+  --line:#DCDCD2;
+  --lava:#2957D0;       /* coral, primary accent */
+  --lava-deep:#1E3FA0;
+  --aqua:#189A85;       /* teal */
+  --gold:#D99414;       /* trophy gold */
+  --on-lava:#F5F8FF;
+  --heart:#E0524D;      /* game red: hearts, NULLs */
+  --screen:#10182B;     /* arcade screen dark */
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:var(--paper);
+  color:var(--ink);
+  font-family:'Satoshi',system-ui,sans-serif;
+  font-size:17px;line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+  background-image:radial-gradient(circle, #E5E5DA 1px, transparent 1px);
+  background-size:36px 36px;
+}
+/* faint scanlines, console glass feel */
+body:before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:98;opacity:.05;
+  background:repeating-linear-gradient(0deg, transparent 0 2px, rgba(25,27,34,.5) 2px 4px);
+}
+::selection{background:var(--lava);color:var(--on-lava)}
+h1,h2,h3{font-family:'Press Start 2P',monospace}
+.mono{font-family:'JetBrains Mono',monospace}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+.ic{width:1.15em;height:1.15em;vertical-align:-0.2em;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;display:inline-block}
+.pxbox{border:3px solid var(--ink);box-shadow:6px 6px 0 rgba(25,27,34,.18)}
+
+/* ================= HUD ================= */
+.hud{
+  position:sticky;top:0;z-index:50;
+  background:color-mix(in srgb, var(--paper) 88%, transparent);
+  backdrop-filter:blur(8px);
+  border-bottom:3px solid var(--ink);
+}
+.hud-inner{display:flex;align-items:center;justify-content:space-between;height:60px;gap:14px}
+.hud .lives{display:flex;gap:5px;align-items:center;font-size:15px}
+.hud .lives span{color:var(--heart)}
+.hud-title{font-size:11px;color:var(--ink)}
+.hud-title em{color:var(--lava);font-style:normal}
+.hud-links{display:flex;gap:18px;align-items:center;list-style:none}
+.hud-links a{text-decoration:none;font-family:'JetBrains Mono',monospace;font-size:12.5px;color:var(--ink-soft);transition:color .2s;font-weight:700}
+.hud-links a:hover{color:var(--aqua)}
+.hud-cta{
+  text-decoration:none;font-size:9px;font-family:'Press Start 2P',monospace;
+  color:var(--on-lava);background:var(--lava);padding:9px 13px;
+  border:2px solid var(--ink);box-shadow:3px 3px 0 rgba(25,27,34,.35);
+  transition:transform .12s;
+}
+.hud-cta:hover{transform:translate(-1px,-1px)}
+.hud-cta:active{transform:translate(2px,2px);box-shadow:0 0 0}
+@media(max-width:820px){.hud-links li:not(:last-child){display:none}.hud-title{display:none}}
+
+/* ================= title screen ================= */
+.title-screen{min-height:88vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:70px 20px 60px;position:relative;overflow:hidden}
+.title-logo{font-size:clamp(26px,6vw,58px);color:var(--ink);text-shadow:4px 4px 0 var(--lava), 8px 8px 0 rgba(25,27,34,.18);line-height:1.4}
+.title-logo .q{color:var(--lava);text-shadow:4px 4px 0 var(--ink), 8px 8px 0 rgba(25,27,34,.18)}
+.title-tag{font-family:'JetBrains Mono',monospace;font-size:clamp(12px,1.8vw,15px);color:var(--ink-soft);margin-top:26px;max-width:52ch}
+.title-tag b{color:var(--aqua);font-weight:700}
+.press-start{
+  margin-top:46px;font-size:clamp(11px,1.6vw,14px);color:var(--lava-deep);cursor:pointer;background:none;border:none;
+  font-family:'Press Start 2P',monospace;animation:blink 1.15s steps(1) infinite;
+}
+@keyframes blink{50%{opacity:0}}
+.title-meta{margin-top:52px;display:flex;gap:26px;flex-wrap:wrap;justify-content:center;font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--ink-soft)}
+.title-meta span b{color:var(--ink)}
+.coin{position:absolute;font-size:22px;opacity:.6;animation:floaty 5s ease-in-out infinite}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-16px)}}
+@media (prefers-reduced-motion: reduce){.press-start,.coin{animation:none}}
+
+/* ================= sections ================= */
+section{padding:88px 0}
+.lvl-head{margin-bottom:46px}
+.lvl-tag{font-family:'Press Start 2P',monospace;font-size:9.5px;color:var(--lava-deep);letter-spacing:.08em;display:block;margin-bottom:16px}
+.lvl-head h2{font-size:clamp(17px,3.2vw,28px);color:var(--ink);line-height:1.5}
+.lvl-head p{margin-top:14px;color:var(--ink-soft);max-width:62ch;font-size:16.5px}
+
+/* ================= player card ================= */
+.player-grid{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:40px;align-items:start}
+@media(max-width:860px){.player-grid{grid-template-columns:1fr}}
+.p-card{background:var(--panel);padding:30px 28px}
+.p-card .p-name{font-family:'Press Start 2P',monospace;font-size:14px;color:var(--ink);margin-bottom:6px}
+.p-card .p-class{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--aqua);margin-bottom:22px;font-weight:700}
+.stat{margin-bottom:14px}
+.stat .s-lbl{display:flex;justify-content:space-between;font-family:'JetBrains Mono',monospace;font-size:11.5px;color:var(--ink-soft);margin-bottom:5px}
+.stat .s-lbl b{color:var(--ink)}
+.s-bar{height:14px;background:var(--panel-2);border:2px solid var(--ink);position:relative}
+.s-bar i{display:block;height:100%;background:var(--lava);width:0;transition:width 1.1s cubic-bezier(.16,1,.3,1)}
+.s-bar.aq i{background:var(--aqua)}
+.s-bar.gd i{background:var(--gold)}
+.p-lore{color:var(--ink-soft)}
+.p-lore p{margin-bottom:18px;font-size:16.5px}
+.p-lore strong{color:var(--ink)}
+.p-lore .lede{font-size:clamp(19px,2.4vw,24px);font-weight:700;color:var(--ink);line-height:1.4;margin-bottom:22px;font-family:'Satoshi'}
+.p-lore .motto-plate{
+  background:var(--lava);color:var(--on-lava);padding:22px 24px;margin-top:26px;
+  font-weight:700;font-size:17px;line-height:1.5;transform:rotate(-.6deg);
+  border:3px solid var(--ink);box-shadow:5px 5px 0 rgba(25,27,34,.25);
+}
+.p-lore .motto-plate small{display:block;font-family:'Press Start 2P',monospace;font-size:8px;margin-top:12px;color:#0E1D4A}
+.class-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.class-btn{
+  font-family:'Press Start 2P',monospace;font-size:8.5px;
+  border:2px solid var(--ink-soft);background:var(--panel);color:var(--ink);
+  padding:11px 13px;cursor:pointer;
+  transition:transform .12s, background .2s, color .2s, border-color .2s;
+}
+.class-btn:hover{transform:translateY(-2px);border-color:var(--aqua);color:var(--aqua)}
+.class-btn.on{background:var(--lava);color:var(--on-lava);border-color:var(--ink);box-shadow:3px 3px 0 rgba(25,27,34,.35)}
+.class-note{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--ink-soft);margin-top:12px}
+
+/* ================= word hunt (compact, inside Level 1) ================= */
+.wh-mini{background:var(--panel);padding:20px 22px;margin-top:34px}
+.wh-head{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline;margin-bottom:16px}
+.wh-side-title{font-family:'Press Start 2P',monospace;font-size:8.5px;color:var(--lava);letter-spacing:.06em}
+.wh-hint{font-family:'JetBrains Mono',monospace;font-size:10.5px;color:var(--ink-soft);font-style:italic}
+.wh-flex{display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);gap:26px;align-items:start}
+@media(max-width:820px){.wh-flex{grid-template-columns:1fr}}
+.wh-grid{display:grid;grid-template-columns:repeat(10,1fr);gap:3px;user-select:none}
+.wh-cell{
+  aspect-ratio:1;display:flex;align-items:center;justify-content:center;
+  font-family:'JetBrains Mono',monospace;font-weight:700;font-size:clamp(11px,1.4vw,14px);
+  color:var(--ink);background:var(--paper);border:1px solid var(--line);cursor:pointer;
+  transition:background .15s,color .15s,transform .1s;
+}
+.wh-cell:hover{transform:scale(1.1);border-color:var(--lava)}
+.wh-cell.sel{background:var(--gold);color:#3A2A05;border-color:var(--gold)}
+.wh-cell.found{background:var(--lava);color:var(--on-lava);border-color:var(--lava);border-radius:999px}
+.wh-cell.shake{animation:whshake .3s}
+@keyframes whshake{0%,100%{transform:translateX(0)}25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
+.wh-words{display:flex;flex-wrap:wrap;gap:8px}
+.wh-chip{
+  font-family:'JetBrains Mono',monospace;font-size:11.5px;font-weight:700;
+  border:2px solid var(--ink);padding:6px 10px;color:var(--ink);background:var(--paper);
+  cursor:help;transition:transform .12s, background .2s, color .2s;
+  box-shadow:2px 2px 0 rgba(25,27,34,.2);
+}
+.wh-chip:hover{transform:translate(-1px,-1px)}
+.wh-chip.got{background:var(--lava);color:var(--on-lava);border-color:var(--lava);text-decoration:line-through;box-shadow:none}
+.wh-win{
+  display:none;margin-top:14px;background:var(--gold);color:#3A2A05;
+  font-family:'Press Start 2P',monospace;font-size:8px;line-height:1.8;
+  padding:12px;border:2px solid var(--ink);transform:rotate(-1deg);
+}
+.wh-win.on{display:block}
+
+/* ================= minigame ================= */
+.game-shell{background:var(--panel);padding:22px}
+.game-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+.game-top .g-title{font-family:'Press Start 2P',monospace;font-size:11px;color:var(--aqua)}
+.game-top .g-score{font-family:'Press Start 2P',monospace;font-size:10px;color:var(--gold)}
+#gameCanvas{width:100%;height:340px;display:block;background:linear-gradient(180deg,#0D1526 0%, #12203A 55%, #16304A 100%);border:3px solid var(--ink);cursor:pointer;touch-action:manipulation}
+.game-hint{font-family:'JetBrains Mono',monospace;font-size:11.5px;color:var(--ink-soft);margin-top:12px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.game-hint b{color:var(--aqua)}
+
+/* ================= quest log ================= */
+.quest{background:var(--panel);margin-bottom:16px;padding:26px 28px;position:relative;border:1px solid var(--line);transition:transform .18s, box-shadow .18s}
+.quest:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 rgba(25,27,34,.18)}
+.quest .q-top{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:8px}
+.quest .q-when{font-family:'Press Start 2P',monospace;font-size:8px;color:var(--aqua);padding-top:5px}
+.quest .q-xp{font-family:'Press Start 2P',monospace;font-size:8px;color:var(--gold)}
+.quest h3{font-size:clamp(15px,1.9vw,19px);margin-bottom:12px;font-family:'Satoshi';font-weight:700;font-size:clamp(18px,2.2vw,23px)}
+.quest.main-q{border-left:4px solid var(--lava)}
+.quest.active-q{border:3px solid var(--lava);box-shadow:6px 6px 0 rgba(232,92,60,.25)}
+.quest.active-q .q-status{color:var(--lava)}
+.quest p{color:var(--ink-soft);font-size:15.5px;max-width:72ch}
+.quest p strong{font-family:'Press Start 2P',monospace;font-size:8px;letter-spacing:.06em}
+.q-status{font-family:'Press Start 2P',monospace;font-size:7.5px;color:var(--ink-soft);display:inline-block;margin-bottom:12px;letter-spacing:.1em}
+
+/* ================= boss battles ================= */
+.boss-list{display:flex;flex-direction:column;gap:14px}
+.boss{
+  background:var(--panel);padding:26px 28px;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:24px;
+  text-decoration:none;position:relative;align-items:start;border:1px solid var(--line);
+  transition:transform .18s, box-shadow .18s, opacity .3s, filter .3s;
+}
+.boss:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 rgba(25,27,34,.18)}
+.boss.dim{opacity:.25;filter:grayscale(1)}
+.boss .b-head{display:flex;align-items:center;gap:14px;margin-bottom:10px;flex-wrap:wrap}
+.boss h3{font-size:clamp(19px,2.3vw,25px);font-family:'Satoshi';font-weight:700;transition:color .2s}
+.boss:hover h3{color:var(--lava)}
+.defeated{
+  font-family:'Press Start 2P',monospace;font-size:7px;color:var(--aqua);
+  border:2px solid var(--aqua);padding:5px 8px;transform:rotate(-4deg);white-space:nowrap;
+}
+.boss.final .defeated{color:var(--gold);border-color:var(--gold)}
+.boss p{color:var(--ink-soft);font-size:15.5px;max-width:60ch}
+.boss .side{display:flex;flex-direction:column;gap:12px}
+.loot-lbl{font-family:'Press Start 2P',monospace;font-size:7px;color:var(--gold);letter-spacing:.1em}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{
+  font-family:'JetBrains Mono',monospace;font-size:10.5px;
+  border:1px solid var(--line);padding:3px 8px;color:var(--ink-soft);background:var(--paper);
+}
+.tag.role-t{border-color:var(--lava);color:var(--lava-deep);font-weight:700}
+.boss .gh{font-family:'JetBrains Mono',monospace;font-size:11.5px;display:inline-flex;gap:7px;align-items:center;color:var(--ink);font-weight:700}
+.boss .gh .arrow{color:var(--lava);transition:transform .2s;display:inline-block}
+.boss:hover .gh .arrow{transform:translate(3px,-3px)}
+.boss.final{border:3px solid var(--gold);box-shadow:6px 6px 0 rgba(217,148,20,.22)}
+.b-badge{
+  display:inline-block;font-family:'Press Start 2P',monospace;font-size:7px;
+  background:var(--gold);color:#3A2A05;padding:6px 9px;transform:rotate(-1.5deg);margin-bottom:10px;
+}
+@media(max-width:860px){.boss{grid-template-columns:1fr}}
+.arch-note{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--ink-soft);margin-top:20px;font-weight:700}
+.arch-note a{color:var(--aqua)}
+.arch-list{list-style:none;margin-top:14px;border-top:1px solid var(--line)}
+.arch-list li a{
+  display:flex;justify-content:space-between;gap:20px;align-items:baseline;
+  padding:12px 4px;border-bottom:1px solid var(--line);text-decoration:none;
+  transition:background .15s,padding-left .2s;
+}
+.arch-list li a:hover{background:var(--panel);padding-left:14px}
+.arch-list .an{font-weight:700;font-size:15px}
+.arch-list li a:hover .an{color:var(--aqua)}
+.arch-list .am{color:var(--ink-soft);font-size:12px;white-space:nowrap;font-family:'JetBrains Mono',monospace}
+
+/* ================= side quests ================= */
+.side-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+@media(max-width:760px){.side-grid{grid-template-columns:1fr}}
+.sq{background:var(--panel);padding:24px;border:1px solid var(--line);transition:transform .18s, box-shadow .18s}
+.sq:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 rgba(25,27,34,.18)}
+.sq-top{display:flex;align-items:center;gap:12px;margin-bottom:4px}
+.sq-top .ic{width:26px;height:26px;color:var(--aqua);flex:none}
+.sq h3{font-size:18px;font-family:'Satoshi';font-weight:700}
+.sq .sq-tag{font-family:'Press Start 2P',monospace;font-size:7px;color:var(--gold);display:block;margin:8px 0 12px;letter-spacing:.08em}
+.sq p{font-size:14.5px;color:var(--ink-soft);margin-bottom:14px}
+.sq .s-bar{height:12px}
+.sq .bar-lbl{display:flex;justify-content:space-between;font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--ink-soft);margin-top:6px}
+
+/* ================= achievements ================= */
+.ach-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:12px}
+.ach{
+  background:var(--panel);padding:20px;display:flex;gap:14px;align-items:flex-start;border:1px solid var(--line);
+  transition:transform .15s, box-shadow .15s;
+}
+.ach:hover{transform:translate(-2px,-2px);box-shadow:4px 4px 0 rgba(25,27,34,.18)}
+.ach .a-ico{font-size:24px;flex:none}
+.ach b{display:block;font-size:14.5px;margin-bottom:3px}
+.ach span{font-size:12.5px;color:var(--ink-soft);line-height:1.5;display:block}
+
+/* patch notes */
+.patch-notes{margin-top:28px;background:var(--panel);border:3px solid var(--ink);padding:24px 26px;box-shadow:6px 6px 0 rgba(25,27,34,.15)}
+.pn-head{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline;margin-bottom:16px}
+.pn-title{font-family:'Press Start 2P',monospace;font-size:10px;color:var(--lava)}
+.pn-sub{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--ink-soft);font-style:italic}
+.pn-list{list-style:none}
+.pn-list li{padding:9px 0;border-bottom:1px dashed var(--line);font-size:14.5px;color:var(--ink-soft);line-height:1.55}
+.pn-list li:last-child{border-bottom:0}
+.pn-list b{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.04em;margin-right:6px}
+.pn-new{color:var(--aqua)}
+.pn-train{color:var(--gold)}
+.pn-watch{color:var(--lava)}
+
+/* ================= final boss / contact ================= */
+.final-out{background:var(--lava);color:var(--on-lava);padding:clamp(38px,6vw,72px);position:relative;overflow:hidden;border:3px solid var(--ink);box-shadow:8px 8px 0 rgba(25,27,34,.25)}
+.final-out .f-tag{font-family:'Press Start 2P',monospace;font-size:9px;color:#0E1D4A;display:block;margin-bottom:18px}
+.final-out h2{font-size:clamp(16px,3.4vw,30px);line-height:1.6;max-width:22ch}
+.final-out .sub{color:#0E1D4A;margin-top:16px;max-width:52ch;font-weight:700}
+.contact-links{display:flex;gap:12px;margin-top:36px;flex-wrap:wrap}
+.c-link{
+  display:inline-flex;align-items:center;gap:9px;text-decoration:none;
+  border:3px solid var(--on-lava);color:var(--on-lava);padding:13px 20px;
+  font-weight:700;font-family:'JetBrains Mono',monospace;font-size:13.5px;
+  transition:transform .15s, background .2s, color .2s;
+}
+.c-link:hover{background:var(--on-lava);color:var(--lava-deep);transform:translate(-2px,-2px)}
+.c-link.primary{background:var(--on-lava);color:var(--lava-deep)}
+footer{padding:36px 0 46px;color:var(--ink-soft);font-size:12px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-family:'JetBrains Mono',monospace}
+
+/* ================= NPC companion ================= */
+.bot-fab{
+  position:fixed;right:22px;bottom:22px;z-index:90;
+  display:flex;align-items:center;gap:10px;
+  background:var(--ink);color:var(--paper);border:3px solid var(--ink);cursor:pointer;
+  padding:12px 18px;font-family:'Press Start 2P',monospace;font-size:8.5px;
+  box-shadow:4px 4px 0 var(--lava);
+  transition:transform .15s;
+}
+.bot-fab:hover{transform:translate(-2px,-2px)}
+.bot-fab:active{transform:translate(2px,2px);box-shadow:0 0 0}
+.bot-fab .pulse{width:9px;height:9px;background:var(--aqua);animation:pblink 1.8s infinite}
+@keyframes pblink{0%,100%{opacity:1}50%{opacity:.3}}
+.bot-panel{
+  position:fixed;right:22px;bottom:88px;z-index:95;
+  width:min(392px, calc(100vw - 44px));height:min(540px,72vh);
+  background:var(--panel);border:3px solid var(--ink);
+  display:none;flex-direction:column;overflow:hidden;
+  box-shadow:8px 8px 0 rgba(25,27,34,.25);
+}
+.bot-panel.open{display:flex}
+.bot-head{background:var(--lava);color:var(--on-lava);padding:13px 16px;display:flex;justify-content:space-between;align-items:center}
+.bot-head .t{font-family:'Press Start 2P',monospace;font-size:10px}
+.bot-head .s{font-family:'JetBrains Mono',monospace;font-size:9px;color:#0E1D4A;margin-top:5px}
+.bot-close{background:none;border:2px solid var(--on-lava);color:var(--on-lava);font-size:18px;cursor:pointer;line-height:1;padding:4px 10px;font-weight:700}
+.bot-close:hover{background:var(--on-lava);color:var(--lava)}
+.bot-log{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:11px}
+.msg{max-width:88%;padding:11px 13px;font-size:14px;line-height:1.55}
+.msg.bot{background:var(--paper);border:2px solid var(--line);align-self:flex-start;white-space:pre-line;color:var(--ink)}
+.msg.me{background:var(--lava);color:var(--on-lava);align-self:flex-end;border:2px solid var(--ink)}
+.bot-chips{display:flex;gap:6px;flex-wrap:wrap;padding:0 16px 12px}
+.bot-chip{
+  font-family:'JetBrains Mono',monospace;font-size:10.5px;border:2px solid var(--aqua);
+  background:var(--panel);color:var(--aqua);padding:5px 10px;cursor:pointer;transition:background .15s,color .15s;font-weight:700;
+}
+.bot-chip:hover{background:var(--aqua);color:var(--panel)}
+.bot-input{display:flex;border-top:3px solid var(--ink)}
+.bot-input input{flex:1;border:none;background:var(--panel);padding:13px 15px;font-family:'Satoshi';font-size:15px;color:var(--ink);outline:none}
+.bot-input input::placeholder{color:var(--ink-soft)}
+.bot-input button{border:none;background:var(--lava);color:var(--on-lava);font-weight:700;padding:0 20px;cursor:pointer;font-size:14px;font-family:'JetBrains Mono',monospace}
+#botMic{background:var(--panel-2);color:var(--ink);border-right:3px solid var(--ink);font-size:16px;padding:0 15px}
+#botMic.listening{background:var(--lava);color:var(--on-lava);animation:pblink .9s infinite}
+#botMic.unsupported{display:none}
+.voice-tgl{
+  background:none;border:2px solid var(--on-lava);color:var(--on-lava);cursor:pointer;
+  font-family:'Press Start 2P',monospace;font-size:7px;padding:6px 8px;
+}
+.voice-tgl.on{background:var(--on-lava);color:var(--lava-deep)}
+.typing{display:inline-flex;gap:4px;align-items:center}
+.typing i{width:6px;height:6px;background:var(--ink-soft);animation:tp 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes tp{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@media (prefers-reduced-motion: reduce){.bot-fab .pulse,.typing i{animation:none}.s-bar i{transition:none}}
+
+/* ================= living cursor ================= */
+@media (pointer:fine){
+  body.curon, body.curon *{cursor:none !important}
+  body.curon input, body.curon textarea{cursor:text !important}
+}
+#pxcursor{
+  position:fixed;left:0;top:0;z-index:100;pointer-events:none;display:none;
+  will-change:transform;
+}
+#pxcursor .spr{display:none;filter:drop-shadow(2px 2px 0 rgba(25,27,34,.3))}
+#pxcursor.m-swim .spr-swim{display:block}
+#pxcursor.m-fight .spr-sword{display:block}
+#pxcursor.squish{transition:transform .1s}
+#pxcursor .cur-label{
+  position:absolute;left:18px;top:26px;white-space:nowrap;
+  font-family:'Press Start 2P',monospace;font-size:7px;letter-spacing:.08em;
+  background:var(--ink);color:var(--gold);border:2px solid var(--panel);
+  padding:4px 6px;display:none;box-shadow:2px 2px 0 rgba(25,27,34,.35);
+}
+#pxcursor.lbl .cur-label{display:block}
+#pxcursor.hidden-cur{display:none !important}
+#pxdot{
+  position:fixed;left:0;top:0;width:5px;height:5px;background:var(--lava);
+  z-index:101;pointer-events:none;display:none;outline:1px solid var(--ink);will-change:transform;
+}
+.pxbubble{
+  position:fixed;z-index:96;pointer-events:none;
+  width:6px;height:6px;background:var(--aqua);opacity:.75;
+  animation:bub .7s ease-out forwards;
+}
+.pxbubble.alt{background:var(--ink);width:4px;height:4px;opacity:.4}
+@keyframes bub{to{transform:translate(var(--dx,0), -26px) scale(.3);opacity:0}}
+.pxsplash{
+  position:fixed;z-index:96;pointer-events:none;
+  width:7px;height:7px;background:var(--lava);
+  animation:spl .45s ease-out forwards;
+}
+@keyframes spl{to{transform:translate(var(--sx,0), var(--sy,0)) rotate(90deg) scale(.2);opacity:0}}
+@media (prefers-reduced-motion: reduce){.pxbubble,.pxsplash{display:none}}
+
+/* ================= tour guide robot ================= */
+#tourbot{position:fixed;left:16px;bottom:16px;z-index:92;display:flex;align-items:flex-end;gap:10px}
+#tourbot.hide{display:none}
+.tb-sprite{
+  width:52px;height:52px;flex:none;cursor:pointer;border:none;background:none;padding:0;
+  filter:drop-shadow(3px 3px 0 rgba(25,27,34,.3));
+  animation:tb-bob 2.2s ease-in-out infinite;
+}
+@keyframes tb-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.tb-sprite.dash{animation:tb-dash .55s ease-out}
+@keyframes tb-dash{0%{transform:translateY(0) rotate(0)}30%{transform:translateY(-14px) rotate(-8deg)}60%{transform:translateY(0) rotate(5deg)}100%{transform:translateY(0) rotate(0)}}
+.tb-eye{animation:tb-blink 3.4s steps(1) infinite}
+@keyframes tb-blink{0%,92%,100%{opacity:1}94%,97%{opacity:.15}}
+.tb-bubble{
+  max-width:280px;background:var(--panel);border:3px solid var(--ink);
+  box-shadow:5px 5px 0 rgba(25,27,34,.25);padding:14px 15px;margin-bottom:6px;position:relative;
+}
+.tb-bubble:after{
+  content:"";position:absolute;left:-12px;bottom:14px;
+  border:6px solid transparent;border-right-color:var(--ink);
+}
+.tb-name{font-family:'Press Start 2P',monospace;font-size:7px;color:var(--gold);display:block;margin-bottom:8px;letter-spacing:.08em}
+.tb-text{font-size:14px;color:var(--ink);line-height:1.55;font-family:'Satoshi'}
+.tb-actions{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.tb-btn{
+  font-family:'Press Start 2P',monospace;font-size:7.5px;cursor:pointer;
+  background:var(--lava);color:var(--on-lava);border:2px solid var(--ink);padding:7px 10px;
+  box-shadow:2px 2px 0 rgba(25,27,34,.35);transition:transform .1s;
+}
+.tb-btn:hover{transform:translate(-1px,-1px)}
+.tb-btn:active{transform:translate(1px,1px);box-shadow:0 0 0}
+.tb-btn.ghost{background:var(--panel-2);color:var(--ink)}
+#tourbot.min .tb-bubble{display:none}
+@media (prefers-reduced-motion: reduce){.tb-sprite,.tb-eye{animation:none}}
+@media(max-width:640px){.tb-bubble{max-width:210px}}
+
+/* ================= hover tip (project punchlines) ================= */
+#hovertip{
+  position:fixed;left:0;top:0;z-index:99;pointer-events:none;display:none;
+  background:var(--lava);color:var(--on-lava);
+  font-family:'Satoshi',sans-serif;font-weight:700;font-size:14px;line-height:1.45;
+  padding:10px 14px;max-width:280px;border:2px solid var(--ink);
+  box-shadow:4px 4px 0 rgba(25,27,34,.3);border-radius:12px;border-bottom-left-radius:3px;
+  will-change:transform;
+}
+#hovertip.on{display:block}
+
+/* reveals: transform-only */
+.rv{transform:translateY(0)}
+@media (prefers-reduced-motion: no-preference){
+  .rv{transition:transform .7s cubic-bezier(.16,1,.3,1)}
+  .rv.pre{transform:translateY(26px)}
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-wave" viewBox="0 0 24 24"><path d="M2 12c2.5-3 5-3 7.5 0s5 3 7.5 0 4-2.5 5 0"/><path d="M2 18c2.5-3 5-3 7.5 0s5 3 7.5 0 4-2.5 5 0"/></symbol>
+    <symbol id="i-run" viewBox="0 0 24 24"><circle cx="15" cy="4.5" r="2"/><path d="M12.5 8.5 9 11l2.5 3L9 20"/><path d="m12.5 8.5 3 2 3.5.5"/><path d="M11.5 14l4 2 1 4.5"/><path d="M6 13l3-2"/></symbol>
+    <symbol id="i-tri" viewBox="0 0 24 24"><circle cx="6" cy="17" r="3"/><circle cx="18" cy="17" r="3"/><path d="M6 17 10 8h4l4 9"/><path d="M10 8 8 5h3"/></symbol>
+    <symbol id="i-volcano" viewBox="0 0 24 24"><path d="M9 9h6l5 12H4L9 9Z"/><path d="M12 3v2M8.5 4.5 10 6.5M15.5 4.5 14 6.5"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
+  </defs>
+</svg>
+
+<div class="hud">
+  <div class="wrap hud-inner">
+    <div class="lives" aria-hidden="true"><span>&#9829;</span><span>&#9829;</span><span>&#9829;</span></div>
+    <div class="hud-title px">DURGA <em>QUEST</em></div>
+    <ul class="hud-links">
+      <li><a href="#player">PLAYER</a></li>
+      <li><a href="#minigame">MINI-GAME</a></li>
+      <li><a href="#quests">QUESTS</a></li>
+      <li><a href="#bosses">BOSSES</a></li>
+      <li><a class="hud-cta" href="mailto:kuchipudidp@gmail.com">RECRUIT</a></li>
+    </ul>
+  </div>
+</div>
+
+<!-- ============ TITLE SCREEN ============ -->
+<header class="title-screen" id="top">
+  <span class="coin" style="left:12%;top:22%">&#128167;</span>
+  <span class="coin" style="right:14%;top:30%;animation-delay:1.2s">&#129704;</span>
+  <span class="coin" style="left:20%;bottom:24%;animation-delay:2s">&#9889;</span>
+  <span class="coin" style="right:18%;bottom:20%;animation-delay:.6s">&#128300;</span>
+  <h1 class="title-logo">DURGA<span class="q"> QUEST</span></h1>
+  <p class="title-tag">Hi, I'm <b>Durga Pravallika Kuchipudi</b>. Data scientist and AI engineer in Indianapolis, keeping clinical data pipelines healthy and deploying AI agents in production. The portfolio is a game. The work, the metrics, and the swimmer are real.</p>
+  <button class="press-start" id="pressStart">&#9654; PRESS START</button>
+  <div class="title-meta">
+    <span>HI-SCORE: <b>35% FEWER DATA ERRORS</b></span>
+    <span>WORLD: <b>INDIANAPOLIS</b></span>
+    <span>CREDITS: <b>&#8734;</b></span>
+  </div>
+</header>
+
+<main class="wrap">
+
+<!-- ============ LEVEL 1: PLAYER ============ -->
+<section id="player">
+  <div class="lvl-head rv">
+    <span class="lvl-tag">LEVEL 1 / CHARACTER SELECT</span>
+    <h2>The Player</h2>
+  </div>
+  <div class="player-grid">
+    <div class="p-lore rv">
+      <p class="lede">Origin story: a family dairy shop where every drop of milk was tracked by instinct. The instinct stayed; the tooling upgraded to pipelines.</p>
+      <p>Today that means <strong>Medallion-architecture pipelines at a community health center</strong>, <strong>machine learning and AI agents in production</strong>, and dashboards stakeholders actually open. Close to the ground, close to the user, allergic to reports nobody reads.</p>
+      <p>I chase complexity the way I chase finish lines. Core belief: <strong>data should empower, not overwhelm.</strong></p>
+      <div class="motto-plate">"Life's short. I move fast, chase what matters, and celebrate every step instead of waiting for some finish line."
+        <small>EQUIPPED PASSIVE ABILITY, ALWAYS ACTIVE</small>
+      </div>
+      <div class="class-row" id="chips">
+        <button class="class-btn on" data-role="all">ALL CLASSES</button>
+        <button class="class-btn" data-role="fde">FORWARD DEPLOYED</button>
+        <button class="class-btn" data-role="ai">AI ENGINEER</button>
+        <button class="class-btn" data-role="product">PRODUCT ENG</button>
+        <button class="class-btn" data-role="ds">DATA SCIENTIST</button>
+      </div>
+      <p class="class-note">&#9654; choose the class you are hiring for. the boss list below re-sorts itself.</p>
+    </div>
+    <div class="p-card pxbox rv">
+      <div class="p-name">DPK</div>
+      <div class="p-class">multiclass: BI analyst / data engineer / agent deployer</div>
+      <div class="stat"><div class="s-lbl"><span>PIPELINES (Fabric, Snowflake, AWS, Airflow)</span><b>92</b></div><div class="s-bar"><i data-w="92"></i></div></div>
+      <div class="stat"><div class="s-lbl"><span>AI AGENTS (Gemini, ADK, MCP, RAG)</span><b>88</b></div><div class="s-bar"><i data-w="88"></i></div></div>
+      <div class="stat"><div class="s-lbl"><span>STAKEHOLDER CHARISMA</span><b>90</b></div><div class="s-bar gd"><i data-w="90"></i></div></div>
+      <div class="stat"><div class="s-lbl"><span>ML + MODELING RIGOR (causal, time series, DL)</span><b>86</b></div><div class="s-bar"><i data-w="86"></i></div></div>
+      <div class="stat"><div class="s-lbl"><span>UI/UX INSTINCT</span><b>84</b></div><div class="s-bar gd"><i data-w="84"></i></div></div>
+      <div class="stat"><div class="s-lbl"><span>SWIMMING</span><b>62 &#8593;</b></div><div class="s-bar aq"><i data-w="62"></i></div></div>
+      <div class="stat"><div class="s-lbl"><span>TRIATHLON COURAGE</span><b>compiling...</b></div><div class="s-bar aq"><i data-w="12"></i></div></div>
+    </div>
+  </div>
+  <div class="wh-mini pxbox rv">
+    <div class="wh-head">
+      <span class="wh-side-title">&#128269; SIDE PUZZLE: WHAT IS SHE LIKE TO WORK WITH?</span>
+      <span class="wh-hint">click the first letter, then the last. hover a word for the truth.</span>
+    </div>
+    <div class="wh-flex">
+      <div class="wh-grid" id="whGrid" role="grid" aria-label="Word search puzzle"></div>
+      <div class="wh-side">
+        <div class="wh-words" id="whList"></div>
+        <div class="wh-win" id="whWin">&#127942; EASY TO WORK WITH, CONFIRMED</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LEVEL 2: MINIGAME ============ -->
+<section id="minigame">
+  <div class="lvl-head rv">
+    <span class="lvl-tag">LEVEL 2 / BONUS STAGE, ACTUALLY PLAYABLE</span>
+    <h2>The Data Stream</h2>
+    <p>My day job as a game: swim through the stream, collect clean records, dodge the NULLs. Three hearts, just like production.</p>
+  </div>
+  <div class="game-shell pxbox rv">
+    <div class="game-top">
+      <span class="g-title">&#127754; DATA STREAM</span>
+      <span class="g-score" id="gameScore">RECORDS: 0</span>
+    </div>
+    <canvas id="gameCanvas" width="1000" height="340" aria-label="Data Stream mini-game. Press space or tap to swim up, collect green records, avoid red NULLs."></canvas>
+    <div class="game-hint">
+      <span><b>SPACE</b> or <b>TAP</b> to swim up &#183; collect <b style="color:#2AA876">&#10003; records</b> &#183; dodge <b style="color:#E0524D">NULL</b></span>
+      <span id="gameBest">SESSION BEST: 0</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LEVEL 3: MAIN QUESTS ============ -->
+<section id="quests">
+  <div class="lvl-head rv">
+    <span class="lvl-tag">LEVEL 3 / MAIN QUEST LOG</span>
+    <h2>Career Campaign</h2>
+    <p>Every role, three hats: engineering, science, product. Every number from the field, not the trailer.</p>
+  </div>
+
+  <div class="quest main-q active-q rv">
+    <div class="q-top">
+      <span class="q-when">JUL 2025 TO PRESENT &#183; INDIANAPOLIS</span>
+      <span class="q-xp">+9500 XP</span>
+    </div>
+    <span class="q-status">&#9654; ACTIVE QUEST</span>
+    <h3>Senior Business Intelligence Analyst, Jane Pauley Community Health Center</h3>
+    <p><strong style="color:var(--aqua)">ENGINEERING:</strong> pipeline health across 8+ clinical and operational programs on Microsoft Fabric Medallion architecture. 35% fewer data errors, 25% faster pipelines, PySpark ingestion with automated validation and a governance framework adopted organization-wide.</p>
+    <p style="margin-top:10px"><strong style="color:var(--aqua)">SCIENCE:</strong> machine learning where it earns its keep. Anomaly detection models across 5 clinical domains (Medicare, Medicaid, private billing), predictive signals on curated warehouse data catching problems before they reach clinical reporting, and AI agents deployed in production.</p>
+    <p style="margin-top:10px"><strong style="color:var(--aqua)">PRODUCT:</strong> self-serve analytics as a product. Power BI semantic models, standardized KPI definitions, and documentation that made outputs trusted and decision-ready. 8 analysts shipping their own reports within 2 weeks, and business rules translated fluently between data and stakeholders.</p>
+  </div>
+
+  <div class="quest main-q rv">
+    <div class="q-top">
+      <span class="q-when">FEB 2025 TO JUL 2025 &#183; CHICAGO</span>
+      <span class="q-xp">+6200 XP</span>
+    </div>
+    <span class="q-status">CLEARED</span>
+    <h3>Senior Business Analyst and Data Engineer, Chicago Education Advocacy Cooperative</h3>
+    <p><strong style="color:var(--aqua)">ENGINEERING:</strong> near-real-time ELT pipelines on AWS and Snowflake with Airflow orchestration and Terraform-provisioned infrastructure. 99.9% uptime across 150K+ records, REST API integrations, systematic root cause analysis on failures.</p>
+    <p style="margin-top:10px"><strong style="color:var(--aqua)">SCIENCE:</strong> schema-driven data quality rules and automated validation coverage across every analytical environment, lifting reporting accuracy 30%.</p>
+    <p style="margin-top:10px"><strong style="color:var(--aqua)">PRODUCT:</strong> self-serve Power BI and Tableau dashboards with standardized KPI definitions and auditable lineage, directly behind $500K+ in strategic resource allocation decisions.</p>
+  </div>
+
+  <div class="quest main-q rv">
+    <div class="q-top">
+      <span class="q-when">AUG 2024 TO DEC 2024 &#183; IU INDIANAPOLIS</span>
+      <span class="q-xp">+4800 XP</span>
+    </div>
+    <span class="q-status">CLEARED</span>
+    <h3>Research Data Scientist, MARLA Lab</h3>
+    <p><strong style="color:var(--aqua)">SCIENCE:</strong> 40% better model predictive precision on 50GB+ real-world geospatial datasets, with ablation experiments isolating the highest-impact transformation fixes.</p>
+    <p style="margin-top:10px"><strong style="color:var(--aqua)">ENGINEERING:</strong> Databricks-compatible PySpark pipelines with Airflow-orchestrated workflows, cutting pipeline latency 25%.</p>
+    <p style="margin-top:10px"><strong style="color:var(--aqua)">COMMUNITY:</strong> open-source pipeline tooling with published designs and benchmarks, adopted by external research collaborators for independent validation.</p>
+  </div>
+
+  <div class="quest main-q rv">
+    <div class="q-top">
+      <span class="q-when">JAN 2024 TO MAY 2024 &#183; INDIANAPOLIS</span>
+      <span class="q-xp">+3500 XP</span>
+    </div>
+    <span class="q-status">CLEARED</span>
+    <h3>Data Science Intern, G Technologies (UnitedHealth Group)</h3>
+    <p><strong style="color:var(--aqua)">ENGINEERING:</strong> reusable Python and SQL validation suites with automated compliance checks across REDCap clinical data systems, cutting pipeline cycle time 30%.</p>
+    <p style="margin-top:10px"><strong style="color:var(--aqua)">SCIENCE:</strong> QA/QC audit coverage and root cause analysis on data discrepancies, cutting healthcare reporting errors 20% and standardizing ML-ready pipelines.</p>
+    <p style="margin-top:10px"><strong style="color:var(--aqua)">PRODUCT:</strong> analytics trusted enough to support $100K+ in revenue-impacting decisions.</p>
+  </div>
+
+  <div class="quest main-q rv">
+    <div class="q-top">
+      <span class="q-when">JAN 2023 TO MAY 2024 &#183; IU INDIANAPOLIS</span>
+      <span class="q-xp">+2600 XP</span>
+    </div>
+    <span class="q-status">CLEARED</span>
+    <h3>Graduate Teaching Assistant + M.S. Applied Data Science</h3>
+    <p>Tutored Python and data visualization for Social and Organizational Informatics while finishing the M.S. where most of the bosses below were first fought.</p>
+  </div>
+
+  <div class="quest main-q rv">
+    <div class="q-top">
+      <span class="q-when">THE TUTORIAL LEVEL</span>
+      <span class="q-xp">+&#8734; XP</span>
+    </div>
+    <span class="q-status">ORIGIN</span>
+    <h3>The Dairy Shop</h3>
+    <p>Where I learned that good data starts with paying attention. Every pipeline I build still carries that habit.</p>
+  </div>
+</section>
+
+<!-- ============ LEVEL 4: BOSSES ============ -->
+<section id="bosses">
+  <div class="lvl-head rv">
+    <span class="lvl-tag">LEVEL 4 / BOSS BATTLES</span>
+    <h2>Projects Defeated</h2>
+    <p>Each one public, each one real. Loot included.</p>
+  </div>
+
+  <div class="boss-list" id="projects">
+
+    <a class="boss final rv" data-roles="ai fde product" data-tip="One sentence in, a full World Cup trip plan out &#129302; Gemini agent, built solo" href="https://devpost.com/software/pitchside-bdms9e" target="_blank" rel="noopener">
+      <div>
+        <span class="b-badge">RAID BOSS &#183; GOOGLE CLOUD RAPID AGENT HACKATHON 2026</span>
+        <div class="b-head"><h3>PitchSide</h3><span class="defeated">SHIPPED SOLO</span></div>
+        <p>An AI matchday concierge for 2026 World Cup fans. One sentence ("Solo, LA July 15-18, $2000") becomes a full plan: flights, hotels, food, safety contacts, documents, and a group ledger. A real agent with memory, tools, and state, not a chatbot with opinions. Demo video on Devpost.</p>
+      </div>
+      <div class="side">
+        <span class="loot-lbl">LOOT DROPPED</span>
+        <div class="tags">
+          <span class="tag role-t">FDE</span><span class="tag role-t">AI</span><span class="tag role-t">PRODUCT</span>
+          <span class="tag">Gemini 2.5</span><span class="tag">Google ADK</span><span class="tag">Cloud Run</span><span class="tag">MongoDB MCP</span><span class="tag">Next.js</span>
+        </div>
+        <span class="gh">devpost.com <span class="arrow">&#8599;</span></span>
+      </div>
+    </a>
+
+    <a class="boss rv" data-roles="ai fde" data-tip="A medical assistant that answers with receipts &#128138; LLaMA 2 + RAG + Pinecone" href="https://github.com/Dpravakuchipudi/Medical-Chatbot-Assistant-Using-Llama2-and-HuggingFace-Embeddings-and-Pinecone-Vector" target="_blank" rel="noopener">
+      <div>
+        <div class="b-head"><h3>Medical Chatbot Assistant</h3><span class="defeated">DEFEATED</span></div>
+        <p>A retrieval-augmented healthcare assistant built on LLaMA 2, Hugging Face embeddings, and Pinecone. Grounded answers over medical documents, with the guardrails a clinical setting demands.</p>
+      </div>
+      <div class="side">
+        <span class="loot-lbl">LOOT DROPPED</span>
+        <div class="tags">
+          <span class="tag role-t">AI</span><span class="tag role-t">FDE</span>
+          <span class="tag">LLaMA 2</span><span class="tag">RAG</span><span class="tag">Pinecone</span><span class="tag">LangChain</span>
+        </div>
+        <span class="gh">github.com <span class="arrow">&#8599;</span></span>
+      </div>
+    </a>
+
+    <a class="boss rv" data-roles="ds ai" data-tip="Reddit noise in, voter signal out &#128202; PySpark sentiment at AWS scale" href="https://github.com/Dpravakuchipudi/Electionpulse_Unveiling-Voter-Sentiments-for-2024-US-Election-Forecasting" target="_blank" rel="noopener">
+      <div>
+        <div class="b-head"><h3>ElectionPulse</h3><span class="defeated">DEFEATED</span></div>
+        <p>Sentiment analysis at scale to forecast the 2024 US election: real-time data mined from Reddit and Google, processed with PySpark on AWS, and modeled to surface voter signal from noise.</p>
+      </div>
+      <div class="side">
+        <span class="loot-lbl">LOOT DROPPED</span>
+        <div class="tags">
+          <span class="tag role-t">DS</span><span class="tag role-t">AI</span>
+          <span class="tag">AWS</span><span class="tag">PySpark</span><span class="tag">NLP</span><span class="tag">Reddit API</span>
+        </div>
+        <span class="gh">github.com <span class="arrow">&#8599;</span></span>
+      </div>
+    </a>
+
+    <a class="boss rv" data-roles="product fde" data-tip="Raw trip records to real decisions &#128663; database, ETL, and dashboard, end to end" href="https://github.com/Dpravakuchipudi/NYC-Uber-Data-Engineering-Project" target="_blank" rel="noopener">
+      <div>
+        <div class="b-head"><h3>NYC Uber Data Pipeline</h3><span class="defeated">DEFEATED</span></div>
+        <p>End-to-end data engineering: database design, ETL pipeline, and a dashboard that explains ride behavior across the boroughs. From raw trip records to decisions.</p>
+      </div>
+      <div class="side">
+        <span class="loot-lbl">LOOT DROPPED</span>
+        <div class="tags">
+          <span class="tag role-t">PRODUCT</span><span class="tag role-t">FDE</span>
+          <span class="tag">ETL</span><span class="tag">SQL</span><span class="tag">Dashboarding</span>
+        </div>
+        <span class="gh">github.com <span class="arrow">&#8599;</span></span>
+      </div>
+    </a>
+
+    <a class="boss rv" data-roles="ai ds" data-tip="ResNet50 reading MRI scans, with honest evaluation &#129504; deep learning that matters" href="https://github.com/Dpravakuchipudi/Brain-Tumor-Detection-using-Deep-learning-model-with-ResNET50-Framework" target="_blank" rel="noopener">
+      <div>
+        <div class="b-head"><h3>Brain Tumor Detection</h3><span class="defeated">DEFEATED</span></div>
+        <p>Deep learning on MRI scans with a ResNet50 backbone: transfer learning, careful evaluation, and the honesty required when the domain is someone's health.</p>
+      </div>
+      <div class="side">
+        <span class="loot-lbl">LOOT DROPPED</span>
+        <div class="tags">
+          <span class="tag role-t">AI</span><span class="tag role-t">DS</span>
+          <span class="tag">ResNet50</span><span class="tag">TensorFlow</span><span class="tag">Medical Imaging</span>
+        </div>
+        <span class="gh">github.com <span class="arrow">&#8599;</span></span>
+      </div>
+    </a>
+
+    <a class="boss rv" data-roles="ds" data-tip="Reason vs emotion, settled with causal inference &#129514; a field experiment, simulated from scratch" href="https://github.com/Dpravakuchipudi/facebook-vaccine-campaign" target="_blank" rel="noopener">
+      <div>
+        <div class="b-head"><h3>Vaccine Campaign Simulation</h3><span class="defeated">DEFEATED</span></div>
+        <p>A simulated field experiment testing whether reason or emotion moves people to vaccinate: data simulation, causal inference, and network analysis, coded from scratch in Python.</p>
+      </div>
+      <div class="side">
+        <span class="loot-lbl">LOOT DROPPED</span>
+        <div class="tags">
+          <span class="tag role-t">DS</span>
+          <span class="tag">Causal Inference</span><span class="tag">Network Analysis</span><span class="tag">Python</span>
+        </div>
+        <span class="gh">github.com <span class="arrow">&#8599;</span></span>
+      </div>
+    </a>
+
+    <a class="boss rv" data-roles="ai fde" data-tip="Deep learning where models meet real streets &#128678; computer vision in the wild" href="https://github.com/Dpravakuchipudi/A-Deep-Learning-Framework-for-Intelligent-Traffic-Surveillance" target="_blank" rel="noopener">
+      <div>
+        <div class="b-head"><h3>Intelligent Traffic Surveillance</h3><span class="defeated">DEFEATED</span></div>
+        <p>A deep learning framework for traffic surveillance: detection and analysis on real street footage, built for the kind of deployment where models meet the physical world.</p>
+      </div>
+      <div class="side">
+        <span class="loot-lbl">LOOT DROPPED</span>
+        <div class="tags">
+          <span class="tag role-t">AI</span><span class="tag role-t">FDE</span>
+          <span class="tag">Computer Vision</span><span class="tag">Deep Learning</span>
+        </div>
+        <span class="gh">github.com <span class="arrow">&#8599;</span></span>
+      </div>
+    </a>
+
+    <a class="boss rv" data-roles="ds product" data-tip="Markets explained one lag term at a time &#128200; ARIMA time series forecasting" href="https://github.com/Dpravakuchipudi/Mastercard_Stock_Market" target="_blank" rel="noopener">
+      <div>
+        <div class="b-head"><h3>Mastercard Market Forecasting</h3><span class="defeated">DEFEATED</span></div>
+        <p>Time series forecasting on Mastercard stock with ARIMA and financial indicators. Making markets make sense, one lag term at a time.</p>
+      </div>
+      <div class="side">
+        <span class="loot-lbl">LOOT DROPPED</span>
+        <div class="tags">
+          <span class="tag role-t">DS</span><span class="tag role-t">PRODUCT</span>
+          <span class="tag">Time Series</span><span class="tag">ARIMA</span><span class="tag">Finance</span>
+        </div>
+        <span class="gh">github.com <span class="arrow">&#8599;</span></span>
+      </div>
+    </a>
+
+  </div>
+
+  <p class="arch-note">&#9654; NEW GAME+ (the deeper archive):</p>
+  <ul class="arch-list rv">
+    <li><a href="https://github.com/Dpravakuchipudi/pitchside" target="_blank" rel="noopener"><span class="an">PitchSide, source code</span><span class="am">the raid boss, on GitHub</span></a></li>
+    <li><a href="https://github.com/Dpravakuchipudi/Urinary_Biomarkers_PancreaticCancer" target="_blank" rel="noopener"><span class="an">Pancreatic Cancer Biomarkers</span><span class="am">ML, biomarkers</span></a></li>
+    <li><a href="https://github.com/Dpravakuchipudi/Data-Driven-Insights-into-the-US-Housing-Market" target="_blank" rel="noopener"><span class="an">US Housing Market Insights</span><span class="am">EDA</span></a></li>
+    <li><a href="https://github.com/Dpravakuchipudi/120-years-of-Olympic-History-Exploring-Changes-in-Athlete-Profiles-Sporting-Medal-Patterns" target="_blank" rel="noopener"><span class="an">120 Years of Olympic History</span><span class="am">medal patterns</span></a></li>
+    <li><a href="https://github.com/Dpravakuchipudi/Surveying-Bias-in-Political-news-media-dataset" target="_blank" rel="noopener"><span class="an">Bias in Political News Media</span><span class="am">dataset survey</span></a></li>
+    <li><a href="https://github.com/Dpravakuchipudi/21st-Century-Trends-of-AR-FOBOM" target="_blank" rel="noopener"><span class="an">AR Trends: FOBOM</span><span class="am">augmented reality</span></a></li>
+    <li><a href="https://github.com/Dpravakuchipudi/Indiana-s-Landscape-of-Care" target="_blank" rel="noopener"><span class="an">Indiana's Landscape of Care</span><span class="am">geospatial</span></a></li>
+    <li><a href="https://github.com/Dpravakuchipudi?tab=repositories" target="_blank" rel="noopener"><span class="an">everything else</span><span class="am">github &#8599;</span></a></li>
+  </ul>
+</section>
+
+<!-- ============ LEVEL 5: SIDE QUESTS ============ -->
+<section id="sidequests">
+  <div class="lvl-head rv">
+    <span class="lvl-tag">LEVEL 5 / SIDE QUESTS, IRL</span>
+    <h2>Life Outside The Terminal</h2>
+    <p>Same energy, different arena. I train for these like I train models.</p>
+  </div>
+  <div class="side-grid">
+    <div class="sq rv">
+      <div class="sq-top"><svg class="ic"><use href="#i-wave"/></svg><h3>Swimming</h3></div>
+      <span class="sq-tag">CHILDHOOD DREAM, NOW IN PROGRESS</span>
+      <p>The quest I finally came back to. Every lap is a small argument won against my younger self.</p>
+      <div class="s-bar aq"><i data-w="62"></i></div>
+      <div class="bar-lbl"><span>learning</span><span>gliding</span></div>
+    </div>
+    <div class="sq rv">
+      <div class="sq-top"><svg class="ic"><use href="#i-run"/></svg><h3>5K Journey</h3></div>
+      <span class="sq-tag">NEW QUEST ACCEPTED</span>
+      <p>Just started. The plan: show up, log the miles, celebrate every kilometer like a shipped feature.</p>
+      <div class="s-bar aq"><i data-w="28"></i></div>
+      <div class="bar-lbl"><span>couch</span><span>5K</span></div>
+    </div>
+    <div class="sq rv">
+      <div class="sq-top"><svg class="ic"><use href="#i-tri"/></svg><h3>Triathlon</h3></div>
+      <span class="sq-tag">LEGENDARY DIFFICULTY</span>
+      <p>Swim plus bike plus run. The most complex system I have ever signed myself up for, which is exactly why.</p>
+      <div class="s-bar aq"><i data-w="10"></i></div>
+      <div class="bar-lbl"><span>dreaming</span><span>finish line</span></div>
+    </div>
+    <div class="sq rv">
+      <div class="sq-top"><svg class="ic"><use href="#i-volcano"/></svg><h3>Volcanoes &amp; Wild Places</h3></div>
+      <span class="sq-tag">OPEN WORLD EXPLORATION</span>
+      <p>I travel for nature at its most dramatic. Volcanoes especially: complex systems with serious output. Relatable.</p>
+      <div class="s-bar"><i data-w="80"></i></div>
+      <div class="bar-lbl"><span>explored</span><span>the whole map</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LEVEL 6: ACHIEVEMENTS ============ -->
+<section id="achievements">
+  <div class="lvl-head rv">
+    <span class="lvl-tag">LEVEL 6 / TROPHY ROOM</span>
+    <h2>Achievements Unlocked</h2>
+  </div>
+  <div class="ach-grid">
+    <div class="ach rv"><span class="a-ico">&#128737;</span><div><b>Error Slayer</b><span>35% reduction in data errors across 8+ clinical programs</span></div></div>
+    <div class="ach rv"><span class="a-ico">&#9889;</span><div><b>Speed Demon</b><span>25% pipeline latency improvement on Fabric Medallion architecture</span></div></div>
+    <div class="ach rv"><span class="a-ico">&#128176;</span><div><b>Decision Engine</b><span>$500K+ in resource allocation enabled at ChiEAC</span></div></div>
+    <div class="ach rv"><span class="a-ico">&#128340;</span><div><b>Always On</b><span>99.9% uptime across 150K+ records on AWS + Snowflake</span></div></div>
+    <div class="ach rv"><span class="a-ico">&#129302;</span><div><b>Agent Summoner</b><span>AI agents deployed in production, plus PitchSide built solo</span></div></div>
+    <div class="ach rv"><span class="a-ico">&#128101;</span><div><b>Force Multiplier</b><span>8 analysts self-serving reports within 2 weeks</span></div></div>
+    <div class="ach rv"><span class="a-ico">&#127891;</span><div><b>Scholar</b><span>M.S. Applied Data Science, Indiana University</span></div></div>
+    <div class="ach rv"><span class="a-ico">&#9997;</span><div><b>Lore Writer</b><span>Published on Medium: Naive Bayes and geospatial aviation analysis</span></div></div>
+  </div>
+  <div class="patch-notes rv">
+    <div class="pn-head">
+      <span class="pn-title">PATCH NOTES &#183; v2026.07</span>
+      <span class="pn-sub">// staying current is part of the job</span>
+    </div>
+    <ul class="pn-list">
+      <li><b class="pn-new">[SHIPPED]</b> MCP servers wired into a production agent workflow (PitchSide: MongoDB MCP + Gemini 2.5 + Google ADK)</li>
+      <li><b class="pn-new">[SHIPPED]</b> Agent memory, tool orchestration, and multi-step planning flows deployed on Cloud Run</li>
+      <li><b class="pn-train">[LEVELING UP]</b> LLM evaluation and observability: eval harnesses, tracing, and guardrails for RAG systems</li>
+      <li><b class="pn-train">[LEVELING UP]</b> AI inside the warehouse: Microsoft Fabric Copilot and Snowflake Cortex functions</li>
+      <li><b class="pn-watch">[WATCHING]</b> Multi-agent protocols (A2A), small language models at the edge, and voice-first agent UX</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ FINAL BOSS ============ -->
+<section id="contact">
+  <div class="final-out rv">
+    <span class="f-tag">FINAL LEVEL / RECRUIT THE PLAYER</span>
+    <h2>ADD DPK TO YOUR PARTY</h2>
+    <p class="sub">Hiring for a forward deployed, AI, product, or data science role? She answers fast. Co-op mode available immediately.</p>
+    <div class="contact-links">
+      <a class="c-link primary" href="mailto:kuchipudidp@gmail.com"><svg class="ic"><use href="#i-mail"/></svg> kuchipudidp@gmail.com</a>
+      <a class="c-link" href="https://www.linkedin.com/in/durgapk/" target="_blank" rel="noopener">LINKEDIN</a>
+      <a class="c-link" href="https://github.com/Dpravakuchipudi" target="_blank" rel="noopener">GITHUB</a>
+      <a class="c-link" href="https://medium.com/@kuchipudi.dpravallika" target="_blank" rel="noopener">MEDIUM</a>
+    </div>
+  </div>
+  <footer>
+    <span>&copy; 2026 DURGA PRAVALLIKA KUCHIPUDI &#183; NO MICROTRANSACTIONS</span>
+    <span>BUILT BETWEEN SWIM LAPS &#183; POWERED BY ONE CALM AQUARIUM</span>
+  </footer>
+</section>
+
+</main>
+
+<!-- NPC companion -->
+<button class="bot-fab" id="botFab" aria-expanded="false" aria-controls="botPanel"><span class="pulse"></span> TALK TO NPC</button>
+<div class="bot-panel" id="botPanel" role="dialog" aria-label="Chat with Durga's companion NPC">
+  <div class="bot-head">
+    <div>
+      <div class="t">DESK AGENT</div>
+      <div class="s">COMPANION NPC / THE REAL AGENT WORK IS IN PITCHSIDE</div>
+    </div>
+    <div style="display:flex;gap:8px;align-items:center">
+      <button class="voice-tgl" id="voiceTgl" aria-pressed="false" title="Toggle spoken replies">&#128266; OFF</button>
+      <button class="bot-close" id="botClose" aria-label="Close chat">&times;</button>
+    </div>
+  </div>
+  <div class="bot-log" id="botLog"></div>
+  <div class="bot-chips" id="botChips"></div>
+  <div class="bot-input">
+    <button id="botMic" title="Hold a question, speak it" aria-label="Speak your question">&#127908;</button>
+    <input id="botText" type="text" placeholder="Ask about the player..." aria-label="Message">
+    <button id="botSend">SEND</button>
+  </div>
+</div>
+
+<script>
+// ---------- living cursor: the swimmer ----------
+(function(){
+  const fine = window.matchMedia('(pointer:fine)').matches;
+  if (!fine) return;
+  const noMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const cur = document.createElement('div');
+  cur.id = 'pxcursor';
+  cur.className = 'm-swim';
+  cur.innerHTML =
+    '<svg class="spr spr-swim" width="34" height="22" viewBox="0 0 24 16" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg">' +
+      '<rect x="0" y="7" width="3" height="3" fill="#189A85"/>' +
+      '<rect x="3" y="6" width="12" height="4" fill="#191B22"/>' +
+      '<rect x="5" y="4" width="5" height="2" fill="#191B22"/>' +
+      '<rect x="15" y="4" width="7" height="8" fill="#2957D0"/>' +
+      '<rect x="18" y="6" width="3" height="3" fill="#7FD8CF"/>' +
+      '<rect x="22" y="6" width="1" height="3" fill="#191B22"/>' +
+    '</svg>' +
+    '<svg class="spr spr-sword" width="26" height="26" viewBox="0 0 26 26" xmlns="http://www.w3.org/2000/svg">' +
+      '<g transform="rotate(45 13 13)" shape-rendering="crispEdges">' +
+        '<rect x="11" y="1" width="4" height="12" fill="#189A85"/>' +
+        '<rect x="12" y="0" width="2" height="2" fill="#191B22"/>' +
+        '<rect x="8" y="13" width="10" height="3" fill="#D99414"/>' +
+        '<rect x="11" y="16" width="4" height="7" fill="#2957D0"/>' +
+      '</g>' +
+    '</svg>' +
+    '<span class="cur-label" id="curLabel">PRESS A</span>';
+  document.body.appendChild(cur);
+  const label = cur.querySelector('#curLabel');
+
+  const dot = document.createElement('div');
+  dot.id = 'pxdot';
+  document.body.appendChild(dot);
+
+  let tx = -100, ty = -100, cx = -100, cy = -100, pvy = 0, shown = false;
+  const ease = noMotion ? 1 : 0.34;
+
+  window.addEventListener('pointermove', e => {
+    tx = e.clientX; ty = e.clientY;
+    if (!shown){ shown = true; cx = tx; cy = ty; cur.style.display = 'block'; dot.style.display = 'block'; document.body.classList.add('curon'); }
+  }, {passive:true});
+  document.addEventListener('mouseleave', () => { cur.style.display = 'none'; });
+  document.addEventListener('mouseenter', () => { if (shown) cur.style.display = 'block'; });
+
+  function frame(){
+    cx += (tx - cx) * ease;
+    cy += (ty - cy) * ease;
+    const vy = ty - cy;
+    pvy += (vy - pvy) * 0.2;
+    const tilt = noMotion ? 0 : Math.max(-22, Math.min(22, pvy * 1.4));
+    const flip = (tx - cx) < -2 ? -1 : 1;
+    cur.style.transform = 'translate(' + (cx - 17) + 'px,' + (cy - 11) + 'px) rotate(' + tilt + 'deg) scaleX(' + flip + ')';
+    dot.style.transform = 'translate(' + (tx - 2) + 'px,' + (ty - 2) + 'px)';
+    requestAnimationFrame(frame);
+  }
+  frame();
+
+  function zone(t){
+    if (!t || !t.closest) return null;
+    if (t.closest('input, textarea')) return 'native';
+    if (t.closest('#gameCanvas')) return {m:'m-swim', l:'DIVE IN'};
+    if (t.closest('.boss')) return {m:'m-fight', l:null};
+    if (t.closest('.c-link, .hud-cta')) return {m:'m-fight', l:'RECRUIT'};
+    if (t.closest('.bot-fab, .bot-panel')) return {m:'m-swim', l:'TALK'};
+    if (t.closest('#tourbot')) return {m:'m-swim', l:'GUIDE'};
+    if (t.closest('.press-start')) return {m:'m-swim', l:'START'};
+    if (t.closest('a, button')) return {m:'m-fight', l:'PRESS A'};
+    return null;
+  }
+  document.addEventListener('mouseover', e => {
+    const z = zone(e.target);
+    cur.classList.remove('m-swim','m-fight','lbl','hidden-cur');
+    if (z === 'native'){ cur.classList.add('hidden-cur','m-swim'); document.body.classList.remove('curon'); return; }
+    document.body.classList.add('curon');
+    if (z){ cur.classList.add(z.m); if (z.l){ cur.classList.add('lbl'); label.textContent = z.l; } }
+    else { cur.classList.add('m-swim'); }
+  });
+
+  window.addEventListener('pointerdown', e => {
+    if (!noMotion){
+      cur.classList.add('squish');
+      cur.style.scale = '0.8';
+      setTimeout(() => { cur.style.scale = '1'; cur.classList.remove('squish'); }, 110);
+    }
+    for (let i = 0; i < 6; i++){
+      const s = document.createElement('span');
+      s.className = 'pxsplash';
+      s.style.left = e.clientX + 'px';
+      s.style.top = e.clientY + 'px';
+      const ang = (i / 6) * Math.PI * 2 + Math.random()*0.5;
+      s.style.setProperty('--sx', Math.cos(ang)*24 + 'px');
+      s.style.setProperty('--sy', Math.sin(ang)*24 + 'px');
+      document.body.appendChild(s);
+      setTimeout(() => s.remove(), 480);
+    }
+  }, {passive:true});
+
+  if (!noMotion){
+    let n = 0, live = 0;
+    window.addEventListener('pointermove', e => {
+      n++;
+      if (n % 4 !== 0 || live > 24) return;
+      const b = document.createElement('span');
+      b.className = 'pxbubble' + (Math.random() < .4 ? ' alt' : '');
+      b.style.left = (e.clientX - 14 + (Math.random()*8 - 4)) + 'px';
+      b.style.top = (e.clientY + 4) + 'px';
+      b.style.setProperty('--dx', (Math.random()*16 - 8) + 'px');
+      document.body.appendChild(b); live++;
+      setTimeout(() => { b.remove(); live--; }, 700);
+    }, {passive:true});
+  }
+})();
+
+// ---------- hover tip: project punchlines follow the cursor ----------
+(function(){
+  const tip = document.createElement('div');
+  tip.id = 'hovertip';
+  document.body.appendChild(tip);
+  let active = null;
+  document.addEventListener('mouseover', e => {
+    const b = e.target.closest ? e.target.closest('[data-tip]') : null;
+    if (b !== active){
+      active = b;
+      if (b){ tip.textContent = b.dataset.tip; tip.classList.add('on'); }
+      else tip.classList.remove('on');
+    }
+  });
+  document.addEventListener('mousemove', e => {
+    if (!active) return;
+    const pad = 18;
+    let x = e.clientX + pad, y = e.clientY + pad;
+    const r = tip.getBoundingClientRect();
+    if (x + r.width > window.innerWidth - 10) x = e.clientX - r.width - pad;
+    if (y + r.height > window.innerHeight - 10) y = e.clientY - r.height - pad;
+    tip.style.transform = 'translate(' + x + 'px,' + y + 'px)';
+  }, {passive:true});
+})();
+
+// ================= WORD HUNT =================
+(function(){
+  const GRID = [
+    'PLOFUNBHQX',
+    'CTEAMWORKJ',
+    'DRVKPYLESZ',
+    'UBCURIOUSF',
+    'RDNEXTPQMA',
+    'GAHAGENTSS',
+    'ATWRJKDBET',
+    'YAMCSWIMOL'
+  ];
+  const WORDS = [
+    { w:'TEAMWORK', why:'plays nicely with analysts, engineers, and CEOs' },
+    { w:'CURIOUS',  why:'asks why until the data confesses' },
+    { w:'AGENTS',   why:'builds them, deploys them' },
+    { w:'DURGA',    why:'the player herself' },
+    { w:'FAST',     why:'by declared policy' },
+    { w:'DATA',     why:'her native language' },
+    { w:'SWIM',     why:'current side quest' },
+    { w:'FUN',      why:'certified easy to work with' }
+  ];
+  const gridEl = document.getElementById('whGrid');
+  const listEl = document.getElementById('whList');
+  const winEl = document.getElementById('whWin');
+  const R = GRID.length, C = GRID[0].length;
+  const cells = [];
+  for (let r = 0; r < R; r++){
+    for (let c = 0; c < C; c++){
+      const d = document.createElement('div');
+      d.className = 'wh-cell';
+      d.textContent = GRID[r][c];
+      d.dataset.r = r; d.dataset.c = c;
+      gridEl.appendChild(d);
+      cells.push(d);
+    }
+  }
+  WORDS.forEach(item => {
+    const chip = document.createElement('span');
+    chip.className = 'wh-chip';
+    chip.id = 'wh-' + item.w;
+    chip.textContent = item.w;
+    chip.dataset.tip = item.why;
+    listEl.appendChild(chip);
+  });
+  const found = new Set();
+  let start = null;
+  function cellAt(r,c){ return cells[r*C+c]; }
+  function lineCells(r1,c1,r2,c2){
+    const dr = Math.sign(r2-r1), dc = Math.sign(c2-c1);
+    const len = Math.max(Math.abs(r2-r1), Math.abs(c2-c1)) + 1;
+    // must be straight line: horizontal, vertical, or 45deg diagonal
+    if (r1 !== r2 && c1 !== c2 && Math.abs(r2-r1) !== Math.abs(c2-c1)) return null;
+    const out = [];
+    for (let i = 0; i < len; i++) out.push(cellAt(r1 + dr*i, c1 + dc*i));
+    return out;
+  }
+  gridEl.addEventListener('click', e => {
+    const cell = e.target.closest('.wh-cell');
+    if (!cell) return;
+    const r = +cell.dataset.r, c = +cell.dataset.c;
+    if (!start){
+      start = {r, c, el: cell};
+      cell.classList.add('sel');
+      return;
+    }
+    const line = lineCells(start.r, start.c, r, c);
+    start.el.classList.remove('sel');
+    const prev = start; start = null;
+    if (!line){ cell.classList.add('shake'); setTimeout(()=>cell.classList.remove('shake'), 320); return; }
+    const str = line.map(el => el.textContent).join('');
+    const rev = str.split('').reverse().join('');
+    const hit = WORDS.find(x => (x.w === str || x.w === rev) && !found.has(x.w));
+    if (hit){
+      found.add(hit.w);
+      line.forEach(el => el.classList.add('found'));
+      document.getElementById('wh-' + hit.w).classList.add('got');
+      if (found.size === WORDS.length){
+        winEl.classList.add('on');
+        // little pixel confetti
+        const rct = gridEl.getBoundingClientRect();
+        for (let i = 0; i < 14; i++){
+          const s = document.createElement('span');
+          s.className = 'pxsplash';
+          s.style.left = (rct.left + Math.random()*rct.width) + 'px';
+          s.style.top = (rct.top + Math.random()*rct.height) + 'px';
+          s.style.background = i % 2 ? 'var(--gold)' : 'var(--lava)';
+          s.style.setProperty('--sx', (Math.random()*60-30) + 'px');
+          s.style.setProperty('--sy', (-20 - Math.random()*50) + 'px');
+          document.body.appendChild(s);
+          setTimeout(() => s.remove(), 480);
+        }
+      }
+    } else {
+      line.forEach(el => { el.classList.add('shake'); setTimeout(()=>el.classList.remove('shake'), 320); });
+      if (prev.el === cell) return;
+    }
+  });
+})();
+
+// ---------- press start ----------
+document.getElementById('pressStart').addEventListener('click', () => {
+  document.getElementById('player').scrollIntoView({behavior:'smooth'});
+});
+
+// ---------- class filter ----------
+const chips = document.querySelectorAll('.class-btn');
+const bosses = document.querySelectorAll('.boss');
+chips.forEach(chip => {
+  chip.addEventListener('click', () => {
+    chips.forEach(c => c.classList.remove('on'));
+    chip.classList.add('on');
+    const role = chip.dataset.role;
+    let i = 1;
+    bosses.forEach(b => {
+      const match = role === 'all' || b.dataset.roles.split(' ').includes(role);
+      b.classList.toggle('dim', !match);
+      b.style.order = match ? i++ : 100;
+    });
+  });
+});
+document.getElementById('projects').style.display = 'flex';
+
+// ---------- stat/quest bars fill on view ----------
+const bars = document.querySelectorAll('.s-bar i');
+const fill = el => { el.style.width = el.dataset.w + '%'; };
+if (window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+  bars.forEach(fill);
+} else {
+  const barObs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting){ fill(e.target); barObs.unobserve(e.target); } });
+  }, { rootMargin:'0px 0px -10% 0px' });
+  bars.forEach(b => barObs.observe(b));
+}
+
+// ---------- scroll reveals ----------
+if (window.matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.remove('pre'); obs.unobserve(e.target); } });
+  }, { rootMargin: '0px 0px -8% 0px' });
+  document.querySelectorAll('.rv').forEach(el => {
+    const r = el.getBoundingClientRect();
+    if (r.top > window.innerHeight) { el.classList.add('pre'); obs.observe(el); }
+  });
+}
+
+// ================= DATA STREAM minigame =================
+(function(){
+  const cv = document.getElementById('gameCanvas');
+  const ctx = cv.getContext('2d');
+  const scoreEl = document.getElementById('gameScore');
+  const bestEl = document.getElementById('gameBest');
+  const W = cv.width, H = cv.height;
+  let running = false, over = false, started = false;
+  let py, vy, score, lives, items, t, best = 0, flash = 0;
+
+  function reset(){
+    py = H/2; vy = 0; score = 0; lives = 3; items = []; t = 0; over = false; flash = 0;
+  }
+  reset();
+
+  function spawn(){
+    const isNull = Math.random() < 0.38;
+    items.push({
+      x: W + 30,
+      y: 40 + Math.random() * (H - 80),
+      null: isNull,
+      r: isNull ? 17 : 13,
+      speed: 2.6 + Math.random() * 1.6 + Math.min(score/40, 2.2)
+    });
+  }
+
+  function drawSwimmer(x, y){
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.rotate(Math.max(-0.35, Math.min(0.4, vy * 0.045)));
+    ctx.fillStyle = '#F4EFE2';
+    ctx.fillRect(-16, -4, 26, 8);
+    ctx.fillStyle = '#FF6B4A';
+    ctx.fillRect(10, -7, 12, 12);
+    ctx.fillStyle = '#7FD8CF';
+    ctx.fillRect(16, -4, 5, 4);
+    ctx.fillStyle = 'rgba(127,216,207,0.55)';
+    const k = Math.sin(t * 0.35) * 5;
+    ctx.fillRect(-24, -2 + k, 7, 4);
+    ctx.restore();
+  }
+
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    ctx.fillStyle = 'rgba(127,216,207,0.12)';
+    for (let i=0;i<14;i++){
+      const bx = (i*97 + t*1.4) % W;
+      const by = (i*53 + Math.sin((t+i*30)*0.02)*20) % H;
+      ctx.beginPath(); ctx.arc(W-bx, by, 3+(i%3), 0, 7); ctx.fill();
+    }
+    items.forEach(it => {
+      if (it.null){
+        ctx.fillStyle = '#FF6B4A';
+        ctx.font = 'bold 15px "JetBrains Mono", monospace';
+        ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.fillText('NULL', it.x, it.y);
+        ctx.strokeStyle = 'rgba(255,107,74,.5)';
+        ctx.strokeRect(it.x-24, it.y-13, 48, 26);
+      } else {
+        ctx.fillStyle = '#7FE0A0';
+        ctx.beginPath(); ctx.arc(it.x, it.y, it.r, 0, 7); ctx.fill();
+        ctx.fillStyle = '#0D1526';
+        ctx.font = 'bold 14px "JetBrains Mono", monospace';
+        ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.fillText('✓', it.x, it.y+1);
+      }
+    });
+    drawSwimmer(90, py);
+    ctx.font = '16px sans-serif'; ctx.textAlign = 'left';
+    ctx.fillStyle = '#FF6B4A';
+    ctx.fillText('♥ '.repeat(Math.max(0,lives)), 14, 24);
+    if (flash > 0){ ctx.fillStyle = `rgba(255,107,74,${flash*0.05})`; ctx.fillRect(0,0,W,H); flash--; }
+    ctx.textAlign = 'center';
+    if (!started){
+      ctx.fillStyle = '#F4EFE2';
+      ctx.font = '13px "Press Start 2P", monospace';
+      ctx.fillText('CLICK / TAP / SPACE TO SWIM', W/2, H/2 - 10);
+      ctx.font = '9px "Press Start 2P", monospace';
+      ctx.fillStyle = '#9FA8BC';
+      ctx.fillText('COLLECT RECORDS. DODGE NULLS. PROTECT THE PIPELINE.', W/2, H/2 + 18);
+    } else if (over){
+      ctx.fillStyle = '#FF6B4A';
+      ctx.font = '16px "Press Start 2P", monospace';
+      ctx.fillText('PIPELINE DOWN', W/2, H/2 - 22);
+      ctx.fillStyle = '#F4EFE2';
+      ctx.font = '10px "Press Start 2P", monospace';
+      ctx.fillText('RECORDS CLEANED: ' + score, W/2, H/2 + 8);
+      ctx.fillStyle = '#FFC848';
+      ctx.fillText('TAP TO RESTART (ROOT CAUSE: NULLS)', W/2, H/2 + 34);
+    }
+  }
+
+  function step(){
+    if (running && started && !over){
+      t++;
+      vy += 0.34;
+      py += vy;
+      if (py < 14){ py = 14; vy = 0; }
+      if (py > H-14){ py = H-14; vy = -1; }
+      if (t % Math.max(34 - Math.floor(score/8), 16) === 0) spawn();
+      items.forEach(it => { it.x -= it.speed; });
+      for (let i = items.length-1; i >= 0; i--){
+        const it = items[i];
+        const dx = it.x - 90, dy = it.y - py;
+        const hitR = it.null ? 26 : it.r + 14;
+        if (dx*dx + dy*dy < hitR*hitR){
+          if (it.null){ lives--; flash = 8; if (lives <= 0){ over = true; best = Math.max(best, score); bestEl.textContent = 'SESSION BEST: ' + best; } }
+          else { score++; scoreEl.textContent = 'RECORDS: ' + score; }
+          items.splice(i,1);
+        } else if (it.x < -40){ items.splice(i,1); }
+      }
+    }
+    draw();
+    requestAnimationFrame(step);
+  }
+
+  function flap(){
+    if (!started){ started = true; return; }
+    if (over){ reset(); scoreEl.textContent = 'RECORDS: 0'; return; }
+    vy = -6.4;
+  }
+  cv.addEventListener('pointerdown', e => { e.preventDefault(); flap(); });
+  window.addEventListener('keydown', e => {
+    if (e.code === 'Space' && isInView(cv)){ e.preventDefault(); flap(); }
+  });
+  function isInView(el){
+    const r = el.getBoundingClientRect();
+    return r.top < window.innerHeight && r.bottom > 0;
+  }
+  const gObs = new IntersectionObserver(es => { es.forEach(e => { running = e.isIntersecting; }); });
+  gObs.observe(cv);
+  step();
+})();
+
+// ================= NPC companion =================
+(function(){
+  const fab = document.getElementById('botFab');
+  const panel = document.getElementById('botPanel');
+  const log = document.getElementById('botLog');
+  const chipsEl = document.getElementById('botChips');
+  const input = document.getElementById('botText');
+  const send = document.getElementById('botSend');
+  let opened = false;
+
+  const BRAIN = [
+    { keys:['project','work','built','portfolio','repo','boss'], chip:'Best projects?',
+      a:"Top three bosses, depending on your angle:\n1. PitchSide, an AI World Cup concierge agent (Gemini + Google ADK + MongoDB MCP)\n2. Medical Chatbot on LLaMA 2 + RAG\n3. ElectionPulse, PySpark sentiment at AWS scale.\nThe boss list re-sorts if you pick a class in Level 1." },
+    { keys:['agent','pitchside','world cup','mcp','gemini'], chip:'The raid boss?',
+      a:"PitchSide turns one sentence like 'Solo, LA July 15-18, $2000' into a full matchday plan: flights, hotels, food, safety, documents, group ledger. Built solo at the Google Cloud Rapid Agent Hackathon with Gemini 2.5, Google ADK, Cloud Run, and MongoDB Atlas + MCP. Demo video is on Devpost." },
+    { keys:['hire','why','fit','strength','recruit','party'], chip:'Why recruit her?',
+      a:"She ships in production and wears three hats everywhere: engineering (Fabric and Snowflake Medallion pipelines, 35% fewer data errors, 99.9% uptime on AWS), science (anomaly detection, predictive modeling, deep learning, deployed AI agents), and product (KPI design, semantic models, dashboards behind $500K+ decisions). Plus UI/UX instinct and stakeholder charisma (stat: 90). And she moves fast, by declared policy." },
+    { keys:['experience','current','job','jane pauley','jpchc','fabric','health'], chip:'Current quest?',
+      a:"Senior Business Intelligence Analyst at Jane Pauley Community Health Center, Indianapolis, since July 2025. Three hats: engineering (Microsoft Fabric Medallion, 35% fewer errors, 25% faster pipelines), science (anomaly detection and predictive modeling across 5 clinical domains, AI agents in production), and product (KPI design, semantic models, 8 analysts self-serving in 2 weeks). Full campaign log is in Level 3." },
+    { keys:['skill','stack','tool','tech','python','sql','snowflake'], chip:'Loadout?',
+      a:"Python, SQL, R. Warehouses: Microsoft Fabric, Snowflake, Databricks. Agents: Gemini + ADK, LangChain, MCP. ML/DL: TensorFlow, PyTorch, scikit-learn, causal inference, time series. Data eng: PySpark, Airflow, Terraform, AWS, GCP. Viz: Power BI, Tableau, Streamlit. Side arms: ArcGIS, Unity 3D, Figma." },
+    { keys:['swim','run','5k','triathlon','training','sport','fitness'], chip:'Side quests?',
+      a:"Back in the pool chasing a childhood dream, starting her 5K journey, and compiling courage for a triathlon (legendary difficulty). Level 5 has the live quest log. Same philosophy as her engineering: complex systems, consistent training, celebrate every increment." },
+    { keys:['travel','volcano','nature','adventure','hike'], chip:'Volcanoes?',
+      a:"She travels for nature at its most dramatic, volcanoes especially. Her words: complex systems with serious output, relatable. Open world exploration: 80% and climbing." },
+    { keys:['contact','email','reach','linkedin','call','interview'], chip:'How to recruit?',
+      a:"Email kuchipudidp@gmail.com or LinkedIn (linkedin.com/in/durgapk). She answers fast. It is kind of her whole thing." },
+    { keys:['motto','philosophy','life','value'], chip:'Her motto?',
+      a:"\"Life's short. I move fast, chase what matters, and celebrate every step instead of waiting for some finish line.\" Equipped as a passive ability. Always active." },
+    { keys:['you','bot','real','ai','fake','scripted','npc'], chip:'Are you a real AI?',
+      a:"Honestly? I am a few hundred lines of hand-written JavaScript wearing an NPC costume. The REAL agent engineering is in PitchSide, memory, tools, state, the works. Which is exactly the kind of honest scoping you want in an engineer." }
+  ];
+  const FALLBACK = "Good question, traveler. I am scripted, so my dialogue tree is finite (the irony is not lost on me). Try a chip below, or ask the real Durga: kuchipudidp@gmail.com";
+
+  function addMsg(text, who){
+    const d = document.createElement('div');
+    d.className = 'msg ' + who;
+    d.textContent = text;
+    log.appendChild(d);
+    log.scrollTop = log.scrollHeight;
+  }
+
+  // ---- voice: spoken replies ----
+  const voiceTgl = document.getElementById('voiceTgl');
+  let voiceOn = false, npcVoice = null;
+  function pickVoice(){
+    if (!('speechSynthesis' in window)) return;
+    const vs = speechSynthesis.getVoices();
+    npcVoice = vs.find(v => /en[-_]/i.test(v.lang) && /Google|Samantha|Daniel|Zira|Aria/i.test(v.name)) || vs.find(v => /en[-_]/i.test(v.lang)) || null;
+  }
+  if ('speechSynthesis' in window){
+    pickVoice();
+    speechSynthesis.onvoiceschanged = pickVoice;
+  } else {
+    voiceTgl.style.display = 'none';
+  }
+  function speak(text){
+    if (!voiceOn || !('speechSynthesis' in window)) return;
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text.replace(/\n/g, '. '));
+    if (npcVoice) u.voice = npcVoice;
+    u.rate = 1.02; u.pitch = 0.85;
+    speechSynthesis.speak(u);
+  }
+  voiceTgl.addEventListener('click', () => {
+    voiceOn = !voiceOn;
+    voiceTgl.classList.toggle('on', voiceOn);
+    voiceTgl.setAttribute('aria-pressed', voiceOn);
+    voiceTgl.innerHTML = voiceOn ? '&#128266; ON' : '&#128266; OFF';
+    if (voiceOn) speak('Voice module online. Ask me about the player.');
+    else if ('speechSynthesis' in window) speechSynthesis.cancel();
+  });
+
+  function botSay(text){
+    const t = document.createElement('div');
+    t.className = 'msg bot';
+    t.innerHTML = '<span class="typing"><i></i><i></i><i></i></span>';
+    log.appendChild(t); log.scrollTop = log.scrollHeight;
+    const delay = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 60 : 650;
+    setTimeout(() => { t.textContent = text; log.scrollTop = log.scrollHeight; speak(text); }, delay);
+  }
+  function renderChips(){
+    chipsEl.innerHTML = '';
+    BRAIN.forEach(item => {
+      const b = document.createElement('button');
+      b.className = 'bot-chip'; b.textContent = item.chip;
+      b.onclick = () => { addMsg(item.chip,'me'); botSay(item.a); };
+      chipsEl.appendChild(b);
+    });
+  }
+  function answer(q){
+    const s = q.toLowerCase();
+    let bestI = null, score = 0;
+    BRAIN.forEach(item => {
+      const hits = item.keys.filter(k => s.includes(k)).length;
+      if (hits > score) { score = hits; bestI = item; }
+    });
+    botSay(bestI ? bestI.a : FALLBACK);
+  }
+  function submit(){
+    const v = input.value.trim();
+    if (!v) return;
+    addMsg(v,'me'); input.value=''; answer(v);
+  }
+  fab.addEventListener('click', () => {
+    const isOpen = panel.classList.toggle('open');
+    fab.setAttribute('aria-expanded', isOpen);
+    if (isOpen && !opened){
+      opened = true;
+      botSay("Greetings, traveler. I am the desk agent, companion NPC of this quest. The player is probably deploying something or swimming laps. Ask me about her work, her loadout, or why you should recruit her before a rival guild does.");
+      renderChips();
+      setTimeout(()=>input.focus(), 100);
+    }
+  });
+  function closePanel(){
+    panel.classList.remove('open'); fab.setAttribute('aria-expanded','false');
+    if ('speechSynthesis' in window) speechSynthesis.cancel();
+  }
+  panel.addEventListener('click', e => { if (e.target.closest('#botClose')) closePanel(); });
+  window.addEventListener('keydown', e => { if (e.key === 'Escape' && panel.classList.contains('open')) closePanel(); });
+  document.addEventListener('pointerdown', e => {
+    if (panel.classList.contains('open') && !e.target.closest('#botPanel') && !e.target.closest('#botFab')) closePanel();
+  });
+  send.addEventListener('click', submit);
+  input.addEventListener('keydown', e => { if (e.key === 'Enter') submit(); });
+
+  // ---- voice: ask by speaking ----
+  const mic = document.getElementById('botMic');
+  const Rec = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!Rec){
+    mic.classList.add('unsupported');
+  } else {
+    let listening = false, rec = null;
+    mic.addEventListener('click', () => {
+      if (listening){ rec && rec.stop(); return; }
+      rec = new Rec();
+      rec.lang = 'en-US'; rec.interimResults = false; rec.maxAlternatives = 1;
+      listening = true; mic.classList.add('listening'); input.placeholder = 'Listening...';
+      rec.onresult = ev => {
+        const said = ev.results[0][0].transcript;
+        input.value = said;
+        submit();
+      };
+      rec.onerror = () => { botSay('My ears glitched, traveler. Try typing instead, or check the mic permission.'); };
+      rec.onend = () => { listening = false; mic.classList.remove('listening'); input.placeholder = 'Ask about the player...'; };
+      try { rec.start(); } catch(e){ listening = false; mic.classList.remove('listening'); }
+    });
+  }
+})();
+
+// ================= T.O.U.R. BOT: animated walkthrough guide =================
+(function(){
+  const STEPS = [
+    { sel:'#top', text:"Welcome to DURGA QUEST, traveler. I am T.O.U.R. BOT (Totally Objective Utility Robot). I walk you through this world so you do not miss the good loot. Ready?", btn:'START TOUR' },
+    { sel:'#player', text:"Meet the player: Durga. Real stats, real charisma (90, verified by stakeholders). Pick your hiring class, and try the side puzzle: the soft skills are hidden in the grid.", btn:'NEXT' },
+    { sel:'#minigame', text:"Bonus stage. Press space or tap to swim, collect clean records, dodge the NULLs. This is genuinely her day job, with hearts.", btn:'NEXT' },
+    { sel:'#quests', text:"The career campaign. Jane Pauley Community Health Center is the active quest: Microsoft Fabric pipelines, ML anomaly detection, deployed AI agents, 35% fewer data errors. Three hats per role: engineering, science, product.", btn:'NEXT' },
+    { sel:'#bosses', text:"Bosses defeated: a production AI agent (PitchSide, the raid boss), RAG systems, deep learning on MRI scans, city-scale pipelines. All public, all linked.", btn:'NEXT' },
+    { sel:'#sidequests', text:"Side quests: swimming, a 5K journey, and a triathlon at legendary difficulty. Same energy as the engineering. She trains for both.", btn:'NEXT' },
+    { sel:'#achievements', text:"The trophy room. My favorite is Error Slayer. Recruiters like Decision Engine: $500K+ in allocation decisions.", btn:'NEXT' },
+    { sel:'#contact', text:"Final level: add her to your party. Email gets the fastest respawn time. Tour complete, traveler. I will be down here if you need me again.", btn:'END TOUR' }
+  ];
+  const bot = document.createElement('div');
+  bot.id = 'tourbot';
+  bot.className = 'hide';
+  bot.innerHTML =
+    '<button class="tb-sprite" id="tbSprite" aria-label="Tour guide robot">' +
+      '<svg viewBox="0 0 24 24" width="52" height="52" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg">' +
+        '<rect x="11" y="0" width="2" height="3" fill="#2957D0"/><rect x="10" y="0" width="1" height="1" fill="#D99414"/>' +
+        '<rect x="4" y="3" width="16" height="11" fill="#191B22"/>' +
+        '<rect x="6" y="5" width="12" height="7" fill="#10182B"/>' +
+        '<g class="tb-eye"><rect x="8" y="7" width="2" height="3" fill="#8FB3FF"/><rect x="14" y="7" width="2" height="3" fill="#8FB3FF"/></g>' +
+        '<rect x="7" y="14" width="10" height="6" fill="#2957D0"/>' +
+        '<rect x="4" y="15" width="2" height="3" fill="#191B22"/><rect x="18" y="15" width="2" height="3" fill="#191B22"/>' +
+        '<rect x="8" y="20" width="3" height="3" fill="#191B22"/><rect x="13" y="20" width="3" height="3" fill="#191B22"/>' +
+      '</svg>' +
+    '</button>' +
+    '<div class="tb-bubble">' +
+      '<span class="tb-name">T.O.U.R. BOT</span>' +
+      '<p class="tb-text" id="tbText"></p>' +
+      '<div class="tb-actions">' +
+        '<button class="tb-btn" id="tbNext">START TOUR</button>' +
+        '<button class="tb-btn ghost" id="tbSkip">LATER</button>' +
+      '</div>' +
+    '</div>';
+  document.body.appendChild(bot);
+  const txt = document.getElementById('tbText');
+  const nextBtn = document.getElementById('tbNext');
+  const skipBtn = document.getElementById('tbSkip');
+  const sprite = document.getElementById('tbSprite');
+  let step = -1, touring = false;
+  const noMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function typeText(s){
+    if (noMotion){ txt.textContent = s; return; }
+    txt.textContent = '';
+    let i = 0;
+    const iv = setInterval(() => {
+      i += 2;
+      txt.textContent = s.slice(0, i);
+      if (i >= s.length) clearInterval(iv);
+    }, 14);
+  }
+  function dash(){
+    if (noMotion) return;
+    sprite.classList.remove('dash');
+    requestAnimationFrame(()=>requestAnimationFrame(()=>sprite.classList.add('dash')));
+  }
+  function show(i){
+    step = i;
+    const s = STEPS[i];
+    bot.classList.remove('hide','min');
+    typeText(s.text);
+    nextBtn.textContent = s.btn;
+    skipBtn.textContent = i === 0 ? 'LATER' : 'SKIP TOUR';
+    dash();
+    if (i > 0){
+      const el = document.querySelector(s.sel);
+      if (el) el.scrollIntoView({behavior: noMotion ? 'auto' : 'smooth', block:'start'});
+    }
+  }
+  nextBtn.addEventListener('click', () => {
+    if (step >= STEPS.length - 1){ bot.classList.add('min'); touring = false; return; }
+    touring = true;
+    show(step + 1);
+  });
+  skipBtn.addEventListener('click', () => { bot.classList.add('min'); touring = false; });
+  sprite.addEventListener('click', () => {
+    if (bot.classList.contains('min')){ show(Math.max(step, 0)); }
+    else { bot.classList.add('min'); }
+  });
+  setTimeout(() => { show(0); }, 1600);
+})();
+</script>
+</body>
+</html>
