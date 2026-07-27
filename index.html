@@ -513,7 +513,7 @@ footer{padding:36px 0 46px;color:var(--ink-soft);font-size:12px;display:flex;jus
       <div class="p-name">DPK</div>
       <div class="p-class">multiclass: BI analyst / data engineer / agent deployer</div>
       <div class="stat"><div class="s-lbl"><span>PIPELINES (Fabric, Snowflake, AWS, Airflow)</span><b>92</b></div><div class="s-bar"><i data-w="92"></i></div></div>
-      <div class="stat"><div class="s-lbl"><span>AI AGENTS (Gemini, ADK, MCP, RAG)</span><b>88</b></div><div class="s-bar"><i data-w="88"></i></div></div>
+      <div class="stat"><div class="s-lbl"><span>AI AGENTS (Gemini, ADK, MCP, LangGraph, RAG)</span><b>88</b></div><div class="s-bar"><i data-w="88"></i></div></div>
       <div class="stat"><div class="s-lbl"><span>STAKEHOLDER CHARISMA</span><b>90</b></div><div class="s-bar gd"><i data-w="90"></i></div></div>
       <div class="stat"><div class="s-lbl"><span>ML + MODELING RIGOR (causal, time series, DL)</span><b>86</b></div><div class="s-bar"><i data-w="86"></i></div></div>
       <div class="stat"><div class="s-lbl"><span>UI/UX INSTINCT</span><b>84</b></div><div class="s-bar gd"><i data-w="84"></i></div></div>
@@ -656,6 +656,66 @@ footer{padding:36px 0 46px;color:var(--ink-soft);font-size:12px;display:flex;jus
           <span class="tag">Gemini 2.5</span><span class="tag">Google ADK</span><span class="tag">Cloud Run</span><span class="tag">MongoDB MCP</span><span class="tag">Next.js</span>
         </div>
         <span class="gh">devpost.com <span class="arrow">&#8599;</span></span>
+      </div>
+    </a>
+
+    <a class="boss rv" data-roles="ai fde ds product" data-tip="Seven agents cross-examine a cancer prediction until it earns its evidence &#129516; LangGraph + RAG" href="https://github.com/Dpravakuchipudi/Multi-Agentic-RAG-for-Biomarker-Validation" target="_blank" rel="noopener">
+      <div>
+        <div class="b-head"><h3>Multi-Agentic RAG for Biomarker Validation</h3><span class="defeated">DEFEATED</span></div>
+        <p>An end-to-end oncology platform where a LangGraph multi-agent RAG layer audits the machine learning. A patient CSV runs through subtype prediction, SHAP explainability, gene mapping, and DGIdb drug repurposing, then specialist agents gather pathway and literature evidence to validate every claim before it reaches the report. React frontend, Django + Celery backend, seven-stage async pipeline.</p>
+      </div>
+      <div class="side">
+        <span class="loot-lbl">LOOT DROPPED</span>
+        <div class="tags">
+          <span class="tag role-t">AI</span><span class="tag role-t">FDE</span><span class="tag role-t">DS</span>
+          <span class="tag">LangGraph</span><span class="tag">Multi-agent RAG</span><span class="tag">Django + Celery</span><span class="tag">SHAP</span><span class="tag">Groq LLM</span><span class="tag">React + TS</span>
+        </div>
+        <span class="gh">github.com <span class="arrow">&#8599;</span></span>
+      </div>
+    </a>
+
+    <a class="boss rv" data-roles="ds ai" data-tip="91.2% accuracy, and the rare subtypes finally get seen &#129516; biology-informed hybrid AI" href="https://github.com/Dpravakuchipudi" target="_blank" rel="noopener">
+      <div>
+        <div class="b-head"><h3>Multi-Omics Gastric Cancer Subtyping</h3><span class="defeated">DEFEATED</span></div>
+        <p>Beating the accuracy paradox with biology. Standard classifiers hit 89% by ignoring rare subtypes; this Biological Hybrid AI framework pairs SMOTE-XGBoost with deterministic biological rules (SBS10 + TMB for POLE, CDH1/RHOA evidence scoring for GS) across a 281-feature matrix of mutational signatures, DNA methylation, and clinical data. POLE recall doubled from 28.6% to 57.1%, GS from 41.3% to 63.0%, accuracy 91.2%.</p>
+      </div>
+      <div class="side">
+        <span class="loot-lbl">LOOT DROPPED</span>
+        <div class="tags">
+          <span class="tag role-t">DS</span><span class="tag role-t">AI</span>
+          <span class="tag">XGBoost + SMOTE</span><span class="tag">NMF</span><span class="tag">COSMIC v3.4</span><span class="tag">SHAP</span><span class="tag">TCGA-STAD</span>
+        </div>
+        <span class="gh">github.com <span class="arrow">&#8599;</span></span>
+      </div>
+    </a>
+
+    <a class="boss rv" data-roles="fde product ds" data-tip="Genomes in, analytics out, zero servers touched &#129516; event-driven AWS + Terraform" href="https://github.com/Dpravakuchipudi/genomics-data-pipeline" target="_blank" rel="noopener">
+      <div>
+        <div class="b-head"><h3>Genomics Data Pipeline</h3><span class="defeated">DEFEATED</span></div>
+        <p>A serverless, event-driven AWS pipeline for genomics. Dropping a VCF file into S3 triggers Lambda validation, fires a Glue ETL job that transforms it to partitioned Parquet, updates the Glue Data Catalog, and makes it queryable in Athena. Every resource provisioned as modular Terraform, with KMS-encrypted buckets and scoped IAM roles.</p>
+      </div>
+      <div class="side">
+        <span class="loot-lbl">LOOT DROPPED</span>
+        <div class="tags">
+          <span class="tag role-t">FDE</span><span class="tag role-t">PRODUCT</span>
+          <span class="tag">Terraform</span><span class="tag">AWS Lambda</span><span class="tag">Glue</span><span class="tag">Athena</span><span class="tag">S3 + KMS</span><span class="tag">Parquet</span>
+        </div>
+        <span class="gh">github.com <span class="arrow">&#8599;</span></span>
+      </div>
+    </a>
+
+    <a class="boss rv" data-roles="fde product" data-tip="Runs on your laptop or a Kubernetes cluster, same code &#128736; swap the storage backend" href="https://github.com/Dpravakuchipudi/Cloud-Native-Medical-Data-ETL-Pipeline" target="_blank" rel="noopener">
+      <div>
+        <div class="b-head"><h3>Cloud-Native Medical Data ETL</h3><span class="defeated">DEFEATED</span></div>
+        <p>A container-orchestrated pipeline pulling FDA adverse-event reports and ClinicalTrials.gov studies into a date-partitioned data lake. The interesting part is the pluggable storage layer: one environment variable switches between local filesystem and S3, so it runs with zero cloud credentials or scales to a shared lake. Airflow orchestration, KubernetesPodOperator for isolated transforms, built-in data quality checks, and a Streamlit dashboard.</p>
+      </div>
+      <div class="side">
+        <span class="loot-lbl">LOOT DROPPED</span>
+        <div class="tags">
+          <span class="tag role-t">FDE</span><span class="tag role-t">PRODUCT</span>
+          <span class="tag">Airflow</span><span class="tag">Kubernetes + Helm</span><span class="tag">Docker</span><span class="tag">Streamlit</span><span class="tag">pandas + pyarrow</span><span class="tag">CI/CD</span>
+        </div>
+        <span class="gh">github.com <span class="arrow">&#8599;</span></span>
       </div>
     </a>
 
@@ -842,6 +902,7 @@ footer{padding:36px 0 46px;color:var(--ink-soft);font-size:12px;display:flex;jus
     <ul class="pn-list">
       <li><b class="pn-new">[SHIPPED]</b> MCP servers wired into a production agent workflow (PitchSide: MongoDB MCP + Gemini 2.5 + Google ADK)</li>
       <li><b class="pn-new">[SHIPPED]</b> Agent memory, tool orchestration, and multi-step planning flows deployed on Cloud Run</li>
+      <li><b class="pn-new">[SHIPPED]</b> Multi-agent evidence validation with LangGraph: specialist agents cross-checking ML output against literature before it ships</li>
       <li><b class="pn-train">[LEVELING UP]</b> LLM evaluation and observability: eval harnesses, tracing, and guardrails for RAG systems</li>
       <li><b class="pn-train">[LEVELING UP]</b> AI inside the warehouse: Microsoft Fabric Copilot and Snowflake Cortex functions</li>
       <li><b class="pn-watch">[WATCHING]</b> Multi-agent protocols (A2A), small language models at the edge, and voice-first agent UX</li>
@@ -1323,7 +1384,11 @@ if (window.matchMedia('(prefers-reduced-motion: no-preference)').matches) {
 
   const BRAIN = [
     { keys:['project','work','built','portfolio','repo','boss'], chip:'Best projects?',
-      a:"Top three bosses, depending on your angle:\n1. PitchSide, an AI World Cup concierge agent (Gemini + Google ADK + MongoDB MCP)\n2. Medical Chatbot on LLaMA 2 + RAG\n3. ElectionPulse, PySpark sentiment at AWS scale.\nThe boss list re-sorts if you pick a class in Level 1." },
+      a:"Top bosses, depending on your angle:\n1. PitchSide, an AI World Cup concierge agent (Gemini + Google ADK + MongoDB MCP)\n2. Multi-Agentic RAG for Biomarker Validation, where LangGraph agents audit the ML with real literature evidence\n3. Genomics Data Pipeline, serverless AWS + Terraform, VCF to Athena\n4. Multi-Omics Gastric Cancer Subtyping, 91.2% accuracy with biology-informed hybrid AI.\nThe boss list re-sorts if you pick a class in Level 1." },
+    { keys:['langgraph','multi-agent','biomarker','rag','validation'], chip:'Multi-agent work?',
+      a:"Two of them. PitchSide runs a Google ADK agent with memory, tools, and state. The Biomarker Validation platform goes further: a LangGraph multi-agent RAG layer where specialist agents gather pathway and literature evidence to validate ML predictions before they reach a report, on top of a Django + Celery pipeline doing SHAP explainability and DGIdb drug repurposing." },
+    { keys:['pipeline','terraform','aws','airflow','kubernetes','etl','genomics'], chip:'Infra chops?',
+      a:"Genomics Data Pipeline: fully serverless AWS (S3 to Lambda to Glue to Athena), all provisioned in modular Terraform with KMS encryption. Cloud-Native Medical ETL: Airflow on Kubernetes with KubernetesPodOperator, Docker, Helm, and a pluggable storage layer that switches local-to-S3 with one env var. Plus Snowflake and Microsoft Fabric Medallion work in production at the day job." },
     { keys:['agent','pitchside','world cup','mcp','gemini'], chip:'The raid boss?',
       a:"PitchSide turns one sentence like 'Solo, LA July 15-18, $2000' into a full matchday plan: flights, hotels, food, safety, documents, group ledger. Built solo at the Google Cloud Rapid Agent Hackathon with Gemini 2.5, Google ADK, Cloud Run, and MongoDB Atlas + MCP. Demo video is on Devpost." },
     { keys:['hire','why','fit','strength','recruit','party'], chip:'Why recruit her?',
